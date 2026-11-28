@@ -15,19 +15,101 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [statusError, setStatusError] = useState<string | null>(null);
+  const [needsActivation, setNeedsActivation] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const mailtoFallbackHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `[WI-Safe] Message from ${name || "Website Visitor"}`
+  )}&body=${encodeURIComponent(
+    `From: ${name} (${email})\n\n${message}`
+  )}`;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (submitting) return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
+
+    setSubmitting(true);
+    setStatusError(null);
+    setNeedsActivation(false);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${CONTACT_EMAIL}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            message: trimmedMessage,
+            _subject: `[WI-Safe] New message from ${trimmedName}`,
+            _replyto: trimmedEmail,
+            _template: "table",
+            _captcha: "false",
+            _honey: honeypot,
+            _url:
+              typeof window !== "undefined"
+                ? window.location.href
+                : "https://wi-safe-web.vercel.app/contact",
+          }),
+        }
+      );
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      const isSuccess =
+        response.ok &&
+        data !== null &&
+        (data.success === true || data.success === "true");
+
+      if (isSuccess) {
+        setSubmitted(true);
+        return;
+      }
+
+      const serverMsg = typeof data?.message === "string" ? data.message : "";
+      if (/activation|activate/i.test(serverMsg)) {
+        setNeedsActivation(true);
+        setStatusError(
+          `One-time activation email sent to ${CONTACT_EMAIL}. Open that inbox and click "Activate Form" once, then submit again.`
+        );
+      } else {
+        setStatusError(
+          serverMsg ||
+            `Could not send automatically right now. You can use the mail app button below to reach ${CONTACT_EMAIL}.`
+        );
+      }
+    } catch {
+      setStatusError(
+        `Network error while sending. You can email ${CONTACT_EMAIL} directly using your mail app.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setName("");
     setEmail("");
     setMessage("");
+    setHoneypot("");
     setSubmitted(false);
+    setStatusError(null);
+    setNeedsActivation(false);
   };
 
   return (
@@ -95,32 +177,23 @@ export default function ContactPage() {
               >
                 <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-emerald-300">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Message Ready
+                  Message Sent
                 </div>
                 <h2 className="text-2xl font-semibold text-ice-50">
                   Thanks, {name}.
                 </h2>
                 <p className="text-sm text-ice-100 max-w-sm mx-auto leading-relaxed">
-                  Your note is ready. Open your mail app to send it directly to{" "}
-                  <span className="text-ice-50">{CONTACT_EMAIL}</span>.
+                  Your message has been delivered to{" "}
+                  <span className="text-ice-50">{CONTACT_EMAIL}</span>. Ayush
+                  can reply directly to{" "}
+                  <span className="text-ice-50">{email}</span>.
                 </p>
                 <div className="pt-2 flex flex-wrap justify-center gap-3">
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                      `[WI-Safe] Message from ${name}`
-                    )}&body=${encodeURIComponent(
-                      `From: ${name} (${email})\n\n${message}`
-                    )}`}
-                    data-cursor="hover"
-                    className="frost-btn frost-btn--primary"
-                  >
-                    Open Mail App
-                  </a>
                   <button
                     type="button"
                     onClick={resetForm}
                     data-cursor="hover"
-                    className="frost-btn"
+                    className="frost-btn frost-btn--primary"
                   >
                     Send Another
                   </button>
@@ -128,10 +201,27 @@ export default function ContactPage() {
               </div>
             ) : (
               <form
+                action={`https://formsubmit.co/${CONTACT_EMAIL}`}
+                method="POST"
                 onSubmit={handleSubmit}
                 aria-labelledby="contact-heading"
                 className="space-y-5"
               >
+                {/* Honeypot field hidden from users and assistive technology */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                >
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -197,13 +287,42 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {statusError ? (
+                  <div
+                    role="alert"
+                    className={`rounded-xl border px-3.5 py-3 text-xs leading-relaxed backdrop-blur-md flex flex-col gap-2 ${
+                      needsActivation
+                        ? "bg-[#1a1608]/80 border-amber-300/45 text-amber-100"
+                        : "bg-[#220b12]/80 border-rose-300/45 text-rose-100"
+                    }`}
+                  >
+                    <div className="flex items-start gap-2">
+                      <span aria-hidden className="font-bold">
+                        !
+                      </span>
+                      <span>{statusError}</span>
+                    </div>
+                    {!needsActivation ? (
+                      <a
+                        href={mailtoFallbackHref}
+                        data-cursor="hover"
+                        className="underline underline-offset-2 text-ice-100 hover:text-ice-50 w-fit"
+                      >
+                        Open Mail App instead
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 <button
                   type="submit"
+                  disabled={submitting}
+                  aria-busy={submitting}
                   data-cursor="hover"
                   data-magnetic
-                  className="w-full min-h-[48px] frost-btn frost-btn--primary justify-center"
+                  className="w-full min-h-[48px] frost-btn frost-btn--primary justify-center disabled:opacity-65 disabled:cursor-not-allowed"
                 >
-                  Send Message
+                  {submitting ? "Sending..." : "Send Message"}
                   <svg
                     viewBox="0 0 24 24"
                     width="14"
