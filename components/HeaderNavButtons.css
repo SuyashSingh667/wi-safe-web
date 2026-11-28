@@ -3,10 +3,56 @@
 
 .hdr-band-group {
   --transDur: 0.3s;
+  --in-oklab: ;
+  --band-stop-1: #5a8ec4;
+  --band-stop-2: #16335e;
+  --band-stop-3: #2f6293;
+  --band-stop-4: #8bb8e2;
+  --band-stop-5: #a6c5e4;
+  --band-stop-1-checked: #7ab2ea;
+  --band-stop-2-checked: #1f4b86;
+  --band-stop-3-checked: #3f78b0;
+  --band-stop-4-checked: #b8d7f5;
+  --band-stop-5-checked: #dcebff;
+  --band-edge-top: #7aa6d0;
+  --band-edge-bottom: #1f4874;
+  --band-edge-bottom-checked: #4d85b6;
+  --band-side-shadow: rgba(10, 28, 60, 0.72);
+  --band-drop-shadow: rgba(6, 18, 42, 0.65);
+  --band-glow-checked: rgba(122, 166, 208, 0.55);
+  --band-text: #cfe0f2;
+  --band-text-checked: #f8fbff;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   padding: 0.25em;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  .hdr-band-group {
+    --in-oklab: in oklab;
+  }
+}
+
+:root[data-season="spring"] .hdr-band-group {
+  --band-stop-1: #43985a;
+  --band-stop-2: #12381f;
+  --band-stop-3: #2a7542;
+  --band-stop-4: #7ec789;
+  --band-stop-5: #9ad59f;
+  --band-stop-1-checked: #5db975;
+  --band-stop-2-checked: #1d572f;
+  --band-stop-3-checked: #388f53;
+  --band-stop-4-checked: #a8e3b1;
+  --band-stop-5-checked: #d4f4dd;
+  --band-edge-top: #6cbb77;
+  --band-edge-bottom: #174627;
+  --band-edge-bottom-checked: #43985a;
+  --band-side-shadow: rgba(8, 34, 16, 0.72);
+  --band-drop-shadow: rgba(5, 22, 10, 0.65);
+  --band-glow-checked: rgba(108, 187, 119, 0.55);
+  --band-text: #c3ebc7;
+  --band-text-checked: #f5fff6;
 }
 
 .hdr-band-rack {
@@ -25,22 +71,24 @@
 }
 
 .hdr-band-input {
+  background-color: var(--band-stop-2);
   background-image: linear-gradient(
-    #3a3a3a 33%,
-    #1c1e22 58%,
-    #4a4639,
-    #7a7468,
-    #7a6e6b
+    to bottom var(--in-oklab),
+    var(--band-stop-1) 33%,
+    var(--band-stop-2) 58%,
+    var(--band-stop-3),
+    var(--band-stop-4),
+    var(--band-stop-5)
   );
   border-radius: 0;
   box-shadow:
-    0.1em 0 0 #0000007f inset,
-    -0.1em 0 0 #00000000 inset,
-    0 0.1em 0 #5a5448 inset,
-    0 -0.1em 0 #ffffff1f,
-    0 0.2em 0.5em #0000007f,
-    0 -0.1em 0 #4d3347 inset,
-    -0.1em -0.2em 0 #ffffff3f inset;
+    0.1em 0 0 var(--band-side-shadow) inset,
+    -0.1em 0 0 transparent inset,
+    0 0.1em 0 var(--band-edge-top) inset,
+    0 -0.1em 0 rgba(255, 255, 255, 0.22),
+    0 0.2em 0.5em var(--band-drop-shadow),
+    0 -0.1em 0 var(--band-edge-bottom) inset,
+    -0.1em -0.2em 0 rgba(255, 255, 255, 0.28) inset;
   cursor: pointer;
   display: block;
   margin-bottom: 0.35em;
@@ -53,25 +101,32 @@
 }
 
 .hdr-band-input:checked {
+  background-color: var(--band-stop-2-checked);
   background-image: linear-gradient(
-    #4a4a4a 33%,
-    #2c2e32 58%,
-    #5a5453,
-    #7a7671,
-    #7a6e6b
+    to bottom var(--in-oklab),
+    var(--band-stop-1-checked) 33%,
+    var(--band-stop-2-checked) 58%,
+    var(--band-stop-3-checked),
+    var(--band-stop-4-checked),
+    var(--band-stop-5-checked)
   );
   box-shadow:
-    0.1em 0 0 #000000af inset,
-    -0.1em 0 0 #000000 inset,
-    0 0.1em 0 #4a4539 inset,
-    0 -0.1em 0 #ffffff1f,
-    0 0.1em 0 #ffffff3f,
-    0 -0.1em 0 #3d1230 inset,
-    -0.1em -0.2em 0 #ffffff3f inset;
+    0.1em 0 0 var(--band-side-shadow) inset,
+    -0.1em 0 0 var(--band-side-shadow) inset,
+    0 0.1em 0 var(--band-edge-top) inset,
+    0 -0.1em 0 rgba(255, 255, 255, 0.3),
+    0 0.1em 0.6em var(--band-glow-checked),
+    0 -0.1em 0 var(--band-edge-bottom-checked) inset,
+    -0.1em -0.2em 0 rgba(255, 255, 255, 0.35) inset;
 }
 
 .hdr-band-input:focus {
   outline: transparent;
+}
+
+.hdr-band-input:focus-visible {
+  outline: 2px solid var(--band-text-checked);
+  outline-offset: 2px;
 }
 
 .hdr-band-input + span {
@@ -79,13 +134,25 @@
   font-size: 11px;
   line-height: 1.1;
   letter-spacing: 0.06em;
-  color: #e0e0e0;
-  opacity: 0.65;
-  transition: opacity var(--transDur) ease-in-out;
+  color: var(--band-text);
+  opacity: 0.82;
+  transition:
+    opacity var(--transDur) ease-in-out,
+    color var(--transDur) ease-in-out;
 }
 
 .hdr-band-input:checked + span {
+  color: var(--band-text-checked);
   opacity: 1;
+}
+
+@media (forced-colors: active) {
+  .hdr-band-input {
+    border: 1px solid ButtonBorder;
+  }
+  .hdr-band-input:checked {
+    border: 2px solid Highlight;
+  }
 }
 
 .hdr-band-label:first-child .hdr-band-input {
