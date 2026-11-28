@@ -343,23 +343,25 @@ export default function Home() {
                   </p>
                 </Reveal>
                 <Reveal delay={260}>
-                  <div
-                    className={
-                      p.align === "right"
-                        ? "flex flex-wrap gap-1.5 md:justify-end pointer-events-auto mb-5"
-                        : "flex flex-wrap gap-1.5 pointer-events-auto mb-5"
-                    }
+                  <ul
+                    className={`grid grid-cols-1 sm:grid-cols-2 gap-x-8 border-t border-ice-500/20 pointer-events-auto mb-7 ${
+                      p.align === "right" ? "md:text-right" : "text-left"
+                    }`}
                   >
-                    {p.stack.map((s) => (
-                      <span
+                    {p.stack.map((s, idx) => (
+                      <li
                         key={s}
-                        data-cursor="hover"
-                        className="frost-chip"
+                        className={`flex items-center gap-3 py-2.5 border-b border-ice-500/15 text-xs sm:text-sm text-ice-200 ${
+                          p.align === "right" ? "md:flex-row-reverse" : ""
+                        }`}
                       >
-                        {s}
-                      </span>
+                        <span className="text-[11px] text-ice-400/80 tabular-nums">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="truncate">{s}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </Reveal>
                 <Reveal delay={320}>
                   <div
@@ -374,17 +376,18 @@ export default function Home() {
                       onClick={() => setActiveProject(p)}
                       data-cursor="hover"
                       data-magnetic
-                      className="frost-btn"
+                      className="group inline-flex items-center gap-3 pb-1.5 border-b border-ice-300/60 hover:border-ice-50 text-sm sm:text-base text-ice-100 hover:text-ice-50 transition-colors cursor-pointer bg-transparent"
                     >
-                      {t("projects.viewMore")}
+                      <span>{t("projects.viewMore")}</span>
                       <svg
                         viewBox="0 0 24 24"
-                        width="14"
-                        height="14"
+                        width="15"
+                        height="15"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
                         strokeLinecap="round"
+                        className="transition-transform duration-300 group-hover:translate-x-1"
                         aria-hidden
                       >
                         <path d="M5 12h14M13 5l7 7-7 7" />
