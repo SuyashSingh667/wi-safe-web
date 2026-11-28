@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/SectionNav";
 import SeasonPicker from "@/components/SeasonPicker";
+import HeaderNavButtons from "@/components/HeaderNavButtons";
 import LifecycleFlow from "@/components/LifecycleFlow";
 import ComparisonMatrix from "@/components/ComparisonMatrix";
 import LayerScrollLock from "@/components/LayerScrollLock";
@@ -67,30 +68,8 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-2 pointer-events-auto">
             <SeasonPicker />
-            <span className="hidden md:inline-flex gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToSection("experience")}
-                data-cursor="hover"
-                className="frost-btn !py-1.5 !px-3 !text-xs"
-              >
-                {t("header.architectureBtn")}
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("comparison")}
-                data-cursor="hover"
-                className="frost-btn !py-1.5 !px-3 !text-xs"
-              >
-                {t("header.compareBtn")}
-              </button>
-              <Link
-                href="/contact"
-                data-cursor="hover"
-                className="frost-btn frost-btn--primary !py-1.5 !px-3 !text-xs"
-              >
-                {t("header.contactBtn")}
-              </Link>
+            <span className="hidden md:inline-flex">
+              <HeaderNavButtons onScrollToSection={scrollToSection} />
             </span>
           </div>
         </header>
