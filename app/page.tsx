@@ -101,14 +101,14 @@ export default function Home() {
           {/* Hero */}
           <section
             data-kb-section="hero"
-            className="min-h-screen flex flex-col items-center justify-between pt-20 sm:pt-24 pb-10 px-6 sm:px-10 md:px-14"
+            className="min-h-screen flex flex-col items-center justify-between pt-12 sm:pt-16 pb-10 px-6 sm:px-10 md:px-14"
           >
-            <div className="w-full max-w-4xl flex flex-col items-center text-center mt-2">
-              <div className="w-full h-[160px] sm:h-[210px] md:h-[250px] text-ice-50 pointer-events-auto">
+            <div className="w-full max-w-6xl flex flex-col items-center text-center mt-0">
+              <div className="w-full h-[220px] sm:h-[290px] md:h-[360px] text-ice-50 pointer-events-auto">
                 <TechText
                   text="WI-Safe"
                   fontWeight={500}
-                  fontSize={230}
+                  fontSize={360}
                   align="center"
                   color="currentColor"
                   accentColor="currentColor"
