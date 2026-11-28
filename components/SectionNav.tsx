@@ -88,14 +88,18 @@ export default function SectionNav() {
       aria-label={t("nav.aria")}
       className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3 pointer-events-auto"
     >
-      {SECTIONS.map((s) => {
+      {SECTIONS.map((s, idx) => {
         const isActive = active === s.id;
+        const mid = (SECTIONS.length - 1) / 2;
+        const u = (idx - mid) / mid;
+        const curveX = (1 - u * u) * 24;
         return (
           <button
             key={s.id}
             type="button"
             onClick={() => goTo(s.id)}
             data-cursor="hover"
+            style={{ transform: `translateX(-${curveX.toFixed(1)}px)` }}
             className="group relative flex items-center justify-end gap-3"
             aria-label={s.label}
             aria-current={isActive ? "true" : undefined}
