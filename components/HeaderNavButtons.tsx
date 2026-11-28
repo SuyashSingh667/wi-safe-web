@@ -1,5 +1,5 @@
-/* From Uiverse.io by m1her - https://uiverse.io/m1her/orange-horse-8
- * MIT License, Copyright (c) m1her (Maher Nas) */
+/* From Uiverse.io by mahiatlinux - https://uiverse.io/mahiatlinux/stupid-vampirebat-53
+ * MIT License, Copyright (c) Cksunandh (Sunandh ck), mahiatlinux (Maheswar Kumar) */
 
 "use client";
 
@@ -18,7 +18,6 @@ export default function HeaderNavButtons({
   const groupId = useId();
   const [selected, setSelected] = useState<NavKey | null>(null);
 
-  // Sync active key when scrolling into Lifecycle or Compare sections
   useEffect(() => {
     const syncOnScroll = () => {
       const vh = window.innerHeight;
@@ -62,45 +61,48 @@ export default function HeaderNavButtons({
   };
 
   return (
-    <div className="hdr-deck" role="radiogroup" aria-label="Primary navigation">
-      <label className="hdr-key" data-cursor="hover">
-        <div className="hdr-key__back" />
-        <input
-          type="radio"
-          name={`hdr-nav-${groupId}`}
-          value="lifecycle"
-          checked={selected === "lifecycle"}
-          onChange={() => handleSelect("lifecycle")}
-        />
-        <span className="hdr-key__text">Lifecycle</span>
-        <span className="hdr-key__line" />
-      </label>
+    <div
+      className="hdr-band-group"
+      role="radiogroup"
+      aria-label="Primary navigation"
+    >
+      <div className="hdr-band-rack">
+        <label className="hdr-band-label" data-cursor="hover">
+          <input
+            type="radio"
+            name={`hdr-band-${groupId}`}
+            value="lifecycle"
+            className="hdr-band-input"
+            checked={selected === "lifecycle"}
+            onChange={() => handleSelect("lifecycle")}
+          />
+          <span>Lifecycle</span>
+        </label>
 
-      <label className="hdr-key" data-cursor="hover">
-        <div className="hdr-key__back" />
-        <input
-          type="radio"
-          name={`hdr-nav-${groupId}`}
-          value="compare"
-          checked={selected === "compare"}
-          onChange={() => handleSelect("compare")}
-        />
-        <span className="hdr-key__text">Compare</span>
-        <span className="hdr-key__line" />
-      </label>
+        <label className="hdr-band-label" data-cursor="hover">
+          <input
+            type="radio"
+            name={`hdr-band-${groupId}`}
+            value="compare"
+            className="hdr-band-input"
+            checked={selected === "compare"}
+            onChange={() => handleSelect("compare")}
+          />
+          <span>Compare</span>
+        </label>
 
-      <label className="hdr-key" data-cursor="hover">
-        <div className="hdr-key__back" />
-        <input
-          type="radio"
-          name={`hdr-nav-${groupId}`}
-          value="contact"
-          checked={selected === "contact"}
-          onChange={() => handleSelect("contact")}
-        />
-        <span className="hdr-key__text">Contact Me</span>
-        <span className="hdr-key__line" />
-      </label>
+        <label className="hdr-band-label" data-cursor="hover">
+          <input
+            type="radio"
+            name={`hdr-band-${groupId}`}
+            value="contact"
+            className="hdr-band-input"
+            checked={selected === "contact"}
+            onChange={() => handleSelect("contact")}
+          />
+          <span>Contact Me</span>
+        </label>
+      </div>
     </div>
   );
 }

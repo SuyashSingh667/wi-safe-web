@@ -1,100 +1,97 @@
-/* From Uiverse.io by m1her - https://uiverse.io/m1her/orange-horse-8
- * MIT License, Copyright (c) m1her (Maher Nas) */
+/* From Uiverse.io by mahiatlinux - https://uiverse.io/mahiatlinux/stupid-vampirebat-53
+ * MIT License, Copyright (c) Cksunandh (Sunandh ck), mahiatlinux (Maheswar Kumar) */
 
-.hdr-deck {
+.hdr-band-group {
+  --transDur: 0.3s;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
-  gap: 5px;
-  background-color: #000000;
-  padding: 4px;
-  border-radius: 8px;
-  overflow: hidden;
-  height: 44px;
+  padding: 0.25em;
 }
 
-.hdr-deck input {
-  display: none;
-}
-
-.hdr-key {
-  min-width: 72px;
-  height: 36px;
-  background-color: #2a2a2a;
-  border-radius: 4px;
+.hdr-band-rack {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 10px;
-  border-top: 1px solid #383838;
-  transition: all 0.1s linear;
+  gap: 0.1em;
+  margin: auto;
+}
+
+.hdr-band-label {
+  width: 82px;
   position: relative;
-  z-index: 2;
+  display: block;
+  text-align: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hdr-key__back {
-  position: absolute;
-  top: -6px;
-  left: 0px;
-  background-color: #2a2a2a;
-  border-radius: 4px 4px 2px 2px;
-  width: 100%;
-  height: 9px;
+.hdr-band-input {
+  background-image: linear-gradient(
+    #3a3a3a 33%,
+    #1c1e22 58%,
+    #4a4639,
+    #7a7468,
+    #7a6e6b
+  );
+  border-radius: 0;
   box-shadow:
-    inset 0 4px 2px 1px rgba(0, 0, 0, 0.5),
-    inset 0px -4px 2px 0px rgba(56, 163, 224, 0.1);
-  transform: perspective(300px) rotateX(50deg);
-  z-index: 1;
-  opacity: 0;
-  transition: all 0.1s linear;
-  pointer-events: none;
+    0.1em 0 0 #0000007f inset,
+    -0.1em 0 0 #00000000 inset,
+    0 0.1em 0 #5a5448 inset,
+    0 -0.1em 0 #ffffff1f,
+    0 0.2em 0.5em #0000007f,
+    0 -0.1em 0 #4d3347 inset,
+    -0.1em -0.2em 0 #ffffff3f inset;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 0.35em;
+  width: 100%;
+  height: 0.75em;
+  transition: box-shadow var(--transDur) ease-in-out;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
-.hdr-key:has(input[type="radio"]:checked) .hdr-key__back {
+.hdr-band-input:checked {
+  background-image: linear-gradient(
+    #4a4a4a 33%,
+    #2c2e32 58%,
+    #5a5453,
+    #7a7671,
+    #7a6e6b
+  );
+  box-shadow:
+    0.1em 0 0 #000000af inset,
+    -0.1em 0 0 #000000 inset,
+    0 0.1em 0 #4a4539 inset,
+    0 -0.1em 0 #ffffff1f,
+    0 0.1em 0 #ffffff3f,
+    0 -0.1em 0 #3d1230 inset,
+    -0.1em -0.2em 0 #ffffff3f inset;
+}
+
+.hdr-band-input:focus {
+  outline: transparent;
+}
+
+.hdr-band-input + span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: #e0e0e0;
+  opacity: 0.65;
+  transition: opacity var(--transDur) ease-in-out;
+}
+
+.hdr-band-input:checked + span {
   opacity: 1;
 }
 
-.hdr-key:has(input[type="radio"]:checked) {
-  transform: perspective(200px) rotateX(-18deg);
-  transform-origin: 50% 40%;
-  box-shadow: inset 0px -12px 10px 0px rgba(0, 0, 0, 0.5);
-  border-top: 1px solid #2589c362;
-  margin-top: 4px;
-  border-radius: 0 0 4px 4px;
+.hdr-band-label:first-child .hdr-band-input {
+  border-radius: 0.4em 0 0 0.4em;
 }
 
-.hdr-key__text {
-  color: #0c0c0c;
-  font-size: 10px;
-  line-height: 10px;
-  padding: 0px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  transition: all 0.1s linear;
-  text-shadow: -1px -1px 1px rgba(224, 224, 224, 0.16);
-}
-
-.hdr-key input[type="radio"]:checked + .hdr-key__text {
-  color: #258ac3;
-  text-shadow:
-    0px 0px 8px rgb(37, 138, 195),
-    1px 1px 2px rgba(0, 0, 0, 1);
-}
-
-.hdr-key__line {
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background-color: #2a2a2a;
-  box-shadow: 0 0 3px 0px rgb(19, 19, 19);
-  border-top: 1px solid #383838;
-  transition: all 0.1s linear;
-}
-
-.hdr-key:has(input[type="radio"]:checked) .hdr-key__line {
-  background-color: #1a1a1a;
-  border-top: 1px solid #2589c340;
+.hdr-band-label:last-child .hdr-band-input {
+  border-radius: 0 0.4em 0.4em 0;
 }
