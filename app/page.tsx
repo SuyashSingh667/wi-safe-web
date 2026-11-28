@@ -50,7 +50,7 @@ export default function Home() {
       <div className="relative">
         {/* Desktop: persistent 3D scene fullscreen behind content */}
         {!isMobile && (
-          <div className="fixed inset-0 z-0">
+          <div className="fixed inset-0 z-10">
             <FrozenKeyboard />
           </div>
         )}
@@ -97,7 +97,7 @@ export default function Home() {
 
         <SectionNav />
 
-        <main className="relative z-10 pointer-events-none">
+        <main className="relative pointer-events-none">
           {/* Hero */}
           <section
             data-kb-section="hero"
@@ -107,7 +107,7 @@ export default function Home() {
             <svg
               aria-hidden
               viewBox="0 0 800 800"
-              className="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[560px] sm:w-[740px] md:w-[860px] h-[560px] sm:h-[740px] md:h-[860px] text-ice-400/20"
+              className="pointer-events-none absolute z-0 left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[560px] sm:w-[740px] md:w-[860px] h-[560px] sm:h-[740px] md:h-[860px] text-ice-400/20"
             >
               <circle
                 cx="400"
@@ -139,7 +139,7 @@ export default function Home() {
               <line x1="400" y1="20" x2="400" y2="780" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 8" />
             </svg>
 
-            <div className="relative z-10 w-full max-w-7xl flex flex-col items-center text-center mt-0">
+            <div className="relative z-0 w-full max-w-7xl flex flex-col items-center text-center mt-0">
               <div className="w-full h-[240px] sm:h-[320px] md:h-[400px] text-ice-50 pointer-events-auto">
                 <TechText
                   text="WI-Safe"
@@ -169,7 +169,7 @@ export default function Home() {
             </div>
 
             {/* Bottom architectural bar: left specs · center arrow · right specs */}
-            <div className="relative z-10 w-full max-w-7xl flex items-end justify-center md:justify-between gap-6 fade-in-up" style={{ ["--d" as string]: "750ms" }}>
+            <div className="relative z-20 w-full max-w-7xl flex items-end justify-center md:justify-between gap-6 fade-in-up" style={{ ["--d" as string]: "750ms" }}>
               <div className="hidden md:flex flex-col gap-1 text-left font-mono text-[10px] uppercase tracking-[0.24em] text-ice-400">
                 <span className="text-ice-200">Observe · Measure · Protect</span>
                 <span>Android · iOS · Cross-Layer</span>
@@ -224,7 +224,7 @@ export default function Home() {
           {/* 15 Core Engines (3D Keyboard interactive showcase) */}
           <section
             data-kb-section="stack"
-            className="relative md:min-h-[220vh] p-6 sm:p-10 md:p-14"
+            className="relative z-20 md:min-h-[220vh] p-6 sm:p-10 md:p-14"
           >
             <div className="relative md:h-[160vh]">
               <div className="md:sticky md:top-28 text-center">
@@ -276,7 +276,7 @@ export default function Home() {
           {/* The Lifecycle (8-stage pipeline + REASSESS loop) */}
           <section
             data-kb-section="experience"
-            className="relative min-h-screen flex flex-col justify-start pt-28 sm:pt-32 pb-12"
+            className="relative z-20 min-h-screen flex flex-col justify-start pt-28 sm:pt-32 pb-12"
           >
             <div className="text-center mb-2 px-6 sm:px-10 md:px-14 relative z-10">
               <Reveal>
@@ -302,7 +302,7 @@ export default function Home() {
               key={p.num}
               data-kb-section={p.section}
               data-kb-highlights={p.highlights.join(",")}
-              className="relative py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
+              className="relative z-20 py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
             >
               <span
                 aria-hidden
@@ -399,7 +399,7 @@ export default function Home() {
           {/* Competitive Comparison Matrix */}
           <section
             data-kb-section="comparison"
-            className="relative py-24 p-6 sm:p-10 md:p-14"
+            className="relative z-20 py-24 p-6 sm:p-10 md:p-14"
           >
             <div className="max-w-6xl mx-auto">
               <Reveal>
@@ -425,7 +425,7 @@ export default function Home() {
           {/* Platform & Trust Closing Section */}
           <section
             data-kb-section="contact"
-            className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
+            className="relative z-20 py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
           >
             <div className="max-w-xl relative">
               <Reveal>
