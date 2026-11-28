@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useSeason } from "@/components/SeasonProvider";
 import {
   LIFECYCLE_STAGES,
   type LifecycleStage,
@@ -27,12 +28,43 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
-// Bespoke 2D architectural / engineering line-art sketches on baby blue paper.
-function getStageSketch(id: string): string {
-  const ink = "#0f294d";
-  const mid = "#2b5b8c";
-  const paper = "#cbe6fa";
-  const accentStroke = "#0369a1";
+type StagePalette = {
+  ink: string;
+  mid: string;
+  paper: string;
+  accentStroke: string;
+  grid: string;
+  pillFill: string;
+  divider: string;
+  titleInk: string;
+};
+
+const STAGE_THEMES: Record<"blue" | "green", StagePalette> = {
+  blue: {
+    ink: "#0f294d",
+    mid: "#2b5b8c",
+    paper: "#cbe6fa",
+    accentStroke: "#0369a1",
+    grid: "#9ec9eb",
+    pillFill: "#e6f4fe",
+    divider: "#7fb3dc",
+    titleInk: "#0b1f3a",
+  },
+  green: {
+    ink: "#0c2e19",
+    mid: "#23663d",
+    paper: "#cff5da",
+    accentStroke: "#065f46",
+    grid: "#9be0b1",
+    pillFill: "#e8fbf0",
+    divider: "#74c78f",
+    titleInk: "#082413",
+  },
+};
+
+// Bespoke 2D architectural / engineering line-art sketches themed to Blue or Green paper.
+function getStageSketch(id: string, theme: StagePalette): string {
+  const { ink, mid, paper, accentStroke } = theme;
 
   switch (id) {
     case "mobile":
@@ -154,37 +186,42 @@ function getStageSketch(id: string): string {
   }
 }
 
-function makeStageCardSrc(stage: LifecycleStage, lang: Lang): string {
+function makeStageCardSrc(
+  stage: LifecycleStage,
+  lang: Lang,
+  isGreen: boolean
+): string {
+  const theme = isGreen ? STAGE_THEMES.green : STAGE_THEMES.blue;
   const title = escapeXml(pick(stage.title, lang));
   const subtitle = escapeXml(pick(stage.subtitle, lang));
-  const sketch = getStageSketch(stage.id);
+  const sketch = getStageSketch(stage.id, theme);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400">
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#9ec9eb" stroke-width="0.8" />
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${theme.grid}" stroke-width="0.8" />
     </pattern>
   </defs>
 
-  <!-- Baby Blue 2D Drafting Sheet Background -->
-  <rect width="520" height="400" rx="22" fill="#cbe6fa" />
+  <!-- 2D Drafting Sheet Background -->
+  <rect width="520" height="400" rx="22" fill="${theme.paper}" />
   <rect width="520" height="400" rx="22" fill="url(#grid)" />
-  <rect x="8" y="8" width="504" height="384" rx="16" fill="none" stroke="#2b5b8c" stroke-opacity="0.4" stroke-width="1.5" />
+  <rect x="8" y="8" width="504" height="384" rx="16" fill="none" stroke="${theme.mid}" stroke-opacity="0.4" stroke-width="1.5" />
 
   <!-- Corner drafting ticks -->
-  <path d="M24 32 V24 H32 M488 24 H496 V32 M24 368 V376 H32 M488 376 H496 V368" fill="none" stroke="#2b5b8c" stroke-width="1.4" />
+  <path d="M24 32 V24 H32 M488 24 H496 V32 M24 368 V376 H32 M488 376 H496 V368" fill="none" stroke="${theme.mid}" stroke-width="1.4" />
 
   <!-- Stage tag -->
-  <rect x="34" y="28" width="110" height="24" rx="12" fill="#e6f4fe" stroke="#0369a1" stroke-opacity="0.7" stroke-width="1.2" />
-  <text x="89" y="44" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#0f294d">STAGE ${stage.step} / 08</text>
+  <rect x="34" y="28" width="110" height="24" rx="12" fill="${theme.pillFill}" stroke="${theme.accentStroke}" stroke-opacity="0.7" stroke-width="1.2" />
+  <text x="89" y="44" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="${theme.ink}">STAGE ${stage.step} / 08</text>
 
   <!-- Hand-crafted 2D technical sketch -->
   ${sketch}
 
   <!-- Bottom title block -->
-  <line x1="34" y1="292" x2="486" y2="292" stroke="#7fb3dc" stroke-width="1.4" />
-  <text x="34" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0b1f3a">${title}</text>
-  <text x="34" y="358" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#0369a1">${subtitle}</text>
+  <line x1="34" y1="292" x2="486" y2="292" stroke="${theme.divider}" stroke-width="1.4" />
+  <text x="34" y="330" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="${theme.titleInk}">${title}</text>
+  <text x="34" y="358" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="${theme.accentStroke}">${subtitle}</text>
 </svg>`;
 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -192,6 +229,8 @@ function makeStageCardSrc(stage: LifecycleStage, lang: Lang): string {
 
 export default function LifecycleFlow() {
   const { lang } = useLanguage();
+  const { id: seasonId } = useSeason();
+  const isGreen = seasonId === "spring";
   const hostRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -214,12 +253,12 @@ export default function LifecycleFlow() {
   const carouselItems = useMemo(
     () =>
       LIFECYCLE_STAGES.map((stage) => ({
-        src: makeStageCardSrc(stage, lang),
+        src: makeStageCardSrc(stage, lang, isGreen),
         alt: `${stage.step} ${pick(stage.title, lang)}: ${pick(stage.subtitle, lang)}`,
         title: `${stage.step} · ${pick(stage.title, lang)}`,
         subtitle: pick(stage.subtitle, lang),
       })),
-    [lang]
+    [lang, isGreen]
   );
 
   return (
