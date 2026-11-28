@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import SeasonPicker from "@/components/SeasonPicker";
 import CopyEmail from "@/components/CopyEmail";
 import { CloudShader } from "@/components/ui/cloud-shader";
 import { useSeason } from "@/components/SeasonProvider";
@@ -34,7 +33,7 @@ export default function ContactPage() {
   return (
     <div className="relative min-h-screen flex flex-col">
       {/* Top Bar */}
-      <header className="relative z-50 px-6 sm:px-10 md:px-14 py-6 flex items-center justify-between max-w-6xl mx-auto w-full">
+      <header className="relative z-50 w-full px-4 sm:px-6 pt-4 sm:pt-5 pb-1 flex items-center justify-start">
         <Link
           href="/"
           data-cursor="hover"
@@ -54,8 +53,6 @@ export default function ContactPage() {
           </svg>
           <span>Back to Dashboard</span>
         </Link>
-
-        <SeasonPicker />
       </header>
 
       {/* Single Centered Aesthetic Cloud Card */}
