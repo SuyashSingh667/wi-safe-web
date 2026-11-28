@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Elsie_Swash_Caps } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
@@ -12,13 +12,9 @@ import LanguageProvider, {
   LANG_BOOT_SCRIPT,
 } from "@/components/LanguageProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const elsieSwash = Elsie_Swash_Caps({
+  variable: "--font-elsie-swash",
+  weight: ["400", "900"],
   subsets: ["latin"],
 });
 
@@ -56,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       translate="no"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased notranslate`}
+      className={`${elsieSwash.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>

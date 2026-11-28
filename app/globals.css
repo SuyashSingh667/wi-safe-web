@@ -127,14 +127,14 @@
   --color-ice-500: var(--ice-500);
   --color-ice-600: var(--ice-600);
   --color-ice-700: var(--ice-700);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-elsie-swash);
+  --font-mono: var(--font-elsie-swash);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-elsie-swash), Georgia, serif;
   overflow-x: hidden;
   transition: background 600ms ease, color 600ms ease;
 }

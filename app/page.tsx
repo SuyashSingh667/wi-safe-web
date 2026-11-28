@@ -143,7 +143,7 @@ export default function Home() {
               <div className="w-full h-[240px] sm:h-[320px] md:h-[400px] text-ice-50 pointer-events-auto">
                 <TechText
                   text="WI-Safe"
-                  fontWeight={600}
+                  fontWeight={900}
                   fontSize={440}
                   align="center"
                   color="currentColor"
