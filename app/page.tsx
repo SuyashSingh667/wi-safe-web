@@ -101,26 +101,15 @@ export default function Home() {
           {/* Hero */}
           <section
             data-kb-section="hero"
-            className="min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14"
+            className="min-h-screen flex flex-col items-center justify-between pt-24 sm:pt-28 pb-10 px-6 sm:px-10 md:px-14"
           >
-            {isMobile && (
-              <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
-                <FrozenKeyboard mobile />
-              </div>
-            )}
-            <div className="mt-2 md:mt-20">
-              <p
-                className="text-[11px] uppercase tracking-[0.3em] text-ice-300 mb-5 fade-in-up"
-                style={{ ["--d" as string]: "0ms" }}
-              >
-                {t("hero.greeting")}
-              </p>
-              <div className="w-full max-w-2xl h-[130px] sm:h-[165px] md:h-[200px] -ml-2 sm:-ml-4 text-ice-50 pointer-events-auto">
+            <div className="w-full max-w-3xl flex flex-col items-center text-center mt-2 sm:mt-4">
+              <div className="w-full h-[130px] sm:h-[165px] md:h-[190px] text-ice-50 pointer-events-auto">
                 <TechText
                   text="WI-Safe"
                   fontWeight={500}
                   fontSize={150}
-                  align="left"
+                  align="center"
                   color="currentColor"
                   accentColor="currentColor"
                   reveal="letter"
@@ -135,23 +124,17 @@ export default function Home() {
                   bounce={0.5}
                 />
               </div>
-              <p
-                className="mt-8 text-base sm:text-lg md:text-xl text-ice-100 font-medium max-w-xl leading-relaxed fade-in-up"
-                style={{ ["--d" as string]: "460ms" }}
-              >
-                {t("hero.roleLine")}
-              </p>
-              <p
-                className="mt-3 text-sm sm:text-base text-ice-300 max-w-xl leading-relaxed fade-in-up"
-                style={{ ["--d" as string]: "560ms" }}
-              >
-                {t("hero.tagline")}
-              </p>
+
+              {isMobile && (
+                <div className="w-full h-[36vh] mt-4 pointer-events-auto">
+                  <FrozenKeyboard mobile />
+                </div>
+              )}
             </div>
 
             {/* Bouncy 2D scroll-down arrow */}
             <div
-              className="mt-10 md:mt-auto pointer-events-auto fade-in-up"
+              className="pointer-events-auto fade-in-up"
               style={{ ["--d" as string]: "750ms" }}
             >
               <button

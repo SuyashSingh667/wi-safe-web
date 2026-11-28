@@ -36,13 +36,13 @@ type KeyboardState = {
 
 const SECTION_STATES: Record<string, KeyboardState> = {
   hero: {
-    yaw: Math.PI * 0.15,
+    yaw: Math.PI * 0.12,
     pitch: Math.PI * 0.18,
-    roll: Math.PI * 0.025,
-    posX: 1.5,
-    posY: 0,
+    roll: 0,
+    posX: 0,
+    posY: -0.42,
     posZ: 0,
-    scale: 1,
+    scale: 1.05,
   },
   stack: {
     // Naresh's reference: keyboard lives in the lower-right, moderate
