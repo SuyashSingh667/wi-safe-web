@@ -51,20 +51,33 @@ export default function CustomCursor() {
     };
 
     const tick = () => {
-      hx += (mx - hx) * 0.18;
-      hy += (my - hy) * 0.18;
+      raf = 0;
+      const dx = mx - hx;
+      const dy = my - hy;
+      hx += dx * 0.22;
+      hy += dy * 0.22;
       halo.style.transform = `translate3d(${hx}px, ${hy}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(tick);
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        raf = requestAnimationFrame(tick);
+      }
     };
 
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseover", onOver);
+    const startTick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const onMoveScheduled = (e: MouseEvent) => {
+      onMove(e);
+      startTick();
+    };
+
+    window.addEventListener("mousemove", onMoveScheduled, { passive: true });
+    window.addEventListener("mouseover", onOver, { passive: true });
     document.addEventListener("mouseleave", onLeave);
-    raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mousemove", onMoveScheduled);
       window.removeEventListener("mouseover", onOver);
       document.removeEventListener("mouseleave", onLeave);
     };

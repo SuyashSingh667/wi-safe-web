@@ -69,10 +69,10 @@ const SECTION_STATES: Record<string, KeyboardState> = {
   },
   // Project 2 — text is right-aligned, keyboard moves to the LEFT near "02".
   project2: {
-    yaw: 0.5,
-    pitch: 0.8,
-    roll: -0.3,
-    posX: -1.9,
+    yaw: 0,
+    pitch: 0.7,
+    roll: -0.2,
+    posX: -1.65,
     posY: 0.2,
     posZ: 0,
     scale: 0.85,
@@ -89,10 +89,10 @@ const SECTION_STATES: Record<string, KeyboardState> = {
   },
   // Project 4 — right-aligned, keyboard left.
   project4: {
-    yaw: 0.5,
-    pitch: 0.8,
-    roll: -0.3,
-    posX: -1.9,
+    yaw: 0,
+    pitch: 0.7,
+    roll: -0.2,
+    posX: -1.65,
     posY: 0.2,
     posZ: 0,
     scale: 0.85,
@@ -102,9 +102,18 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     pitch: Math.PI * 0.08,
     roll: 0,
     posX: 0,
-    posY: 0.05,
-    posZ: 0,
-    scale: 0.95,
+    posY: -0.3,
+    posZ: -1.4,
+    scale: 0.72,
+  },
+  comparison: {
+    yaw: Math.PI * 0.28,
+    pitch: Math.PI * 0.12,
+    roll: -0.08,
+    posX: 2.1,
+    posY: -0.85,
+    posZ: -0.6,
+    scale: 0.7,
   },
   // Contact — mirrors the hero pose (same yaw/pitch/roll and scale) but
   // pushed to the right so the "¿Hablamos?" copy can sit on the left. The
@@ -423,7 +432,7 @@ function Keycap({
   const pressY = useRef(0);
   const liftAmp = useRef(0); // smoothed 0..1 gate for the bounce + glow
   const contactAmp = useRef(0); // smoothed 0..1 gate for the random idle bob
-  const matRef = useRef<THREE.MeshPhysicalMaterial>(null);
+  const matRef = useRef<THREE.MeshStandardMaterial>(null);
   const baseEmissive = 0.3;
 
   // Each key gets its own random frequency + phase, stable across re-renders
@@ -555,14 +564,11 @@ function Keycap({
           onPointerUp={isMobile ? handleUp : undefined}
           onPointerCancel={isMobile ? handleUp : undefined}
         >
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             ref={matRef}
             color="#ffffff"
-            transmission={0}
             roughness={0.32}
-            clearcoat={isMobile ? 0 : 0.5}
-            clearcoatRoughness={0.18}
-            metalness={0}
+            metalness={0.05}
             emissive="#ffffff"
             emissiveIntensity={0.3}
           />
@@ -637,8 +643,8 @@ function Keyboard({ mobile }: { mobile: boolean }) {
     const target = mobile
       ? MOBILE_STATE
       : SECTION_STATES[activeSectionRef.current] ?? SECTION_STATES.hero;
-    // Frame-rate-independent lerp: ~0.06 per 16ms tick = a satisfying ease.
-    const k = 1 - Math.pow(0.001, delta);
+    // Frame-rate-independent lerp: silky ease synchronized with layer scroll.
+    const k = 1 - Math.pow(0.008, delta);
     const c = current.current;
     c.yaw = THREE.MathUtils.lerp(c.yaw, target.yaw, k);
     c.pitch = THREE.MathUtils.lerp(c.pitch, target.pitch, k);
@@ -650,7 +656,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
 
     // Decay the project-transition spin frame-rate independently so the
     // flip settles at roughly the same pace regardless of refresh rate.
-    spinRef.current *= Math.exp(-3.2 * delta);
+    spinRef.current *= Math.exp(-2.6 * delta);
     if (Math.abs(spinRef.current) < 0.003) spinRef.current = 0;
     // Normalised magnitude (0..1) — used for a subtle "pop" on scale & a
     // small hop on Y so the flip reads as a tiny jump-and-turn.
@@ -825,7 +831,7 @@ export default function FrozenKeyboard({
           ? { position: [0, 2.0, 9.0], fov: 26 }
           : { position: [1.5, 3.6, 11], fov: 22 }
       }
-      dpr={mobile ? [1, 1.5] : [1, 2]}
+      dpr={1}
       gl={{
         antialias: true,
         alpha: true,
@@ -838,7 +844,7 @@ export default function FrozenKeyboard({
       {/* Local environment map built from Lightformer quads — no external
           HDR fetch, so the scene works offline. Gives the glass keycaps
           soft icy highlights without relying on drei's CDN. */}
-      <Environment resolution={128} environmentIntensity={0.25}>
+      <Environment resolution={64} environmentIntensity={0.25}>
         <Lightformer
           intensity={1.1}
           color="#ffffff"

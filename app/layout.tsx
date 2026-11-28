@@ -23,22 +23,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Txema Albero — Software Engineer & Tech Lead",
+  title: "WI-Safe: Cross-Platform Network Security & Intelligence",
   description:
-    "Portfolio inmersivo de Txema Albero — Software Engineer / Tech Lead. Experiencias web 3D con Next.js y React Three Fiber.",
-  authors: [{ name: "Txema Albero" }],
+    "WI-Safe is a cross-platform consumer network security and intelligence platform designed to continuously observe, measure, analyze, remember, assess, and protect network connections.",
+  authors: [{ name: "WI-Safe" }],
   openGraph: {
-    title: "Txema Albero — Software Engineer & Tech Lead",
+    title: "WI-Safe: Cross-Platform Network Security & Intelligence",
     description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+      "Continuously observe, measure, analyze, remember, assess, and protect consumer network connections across Android and iOS.",
     type: "website",
-    locale: "es_ES",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Txema Albero — Software Engineer & Tech Lead",
+    title: "WI-Safe: Cross-Platform Network Security & Intelligence",
     description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+      "Continuously observe, measure, analyze, remember, assess, and protect consumer network connections.",
   },
 };
 
@@ -54,11 +54,13 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="en"
+      translate="no"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>
+        <meta name="google" content="notranslate" />
         {/* Run synchronously before hydration to apply the user's stored
             season + language — avoids a flash of the default values. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />

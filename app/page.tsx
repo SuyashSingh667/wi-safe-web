@@ -1,254 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import FrozenKeyboard from "@/components/FrozenKeyboard";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import SmoothScroll from "@/components/smooth-scroll";
 import Reveal from "@/components/Reveal";
 import SectionNav from "@/components/SectionNav";
-import CopyEmail from "@/components/CopyEmail";
 import SeasonPicker from "@/components/SeasonPicker";
-import LanguagePicker from "@/components/LanguagePicker";
-import ProjectModal, {
-  type ProjectDetail,
-} from "@/components/ProjectModal";
+import LifecycleFlow from "@/components/LifecycleFlow";
+import ComparisonMatrix from "@/components/ComparisonMatrix";
+import LayerScrollLock from "@/components/LayerScrollLock";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useIsMobile } from "@/lib/useIsMobile";
 import { SKILLS_FLAT } from "@/lib/skills";
+import { PILLARS, type Localised } from "@/lib/wisafe-data";
 import type { Lang } from "@/lib/i18n";
+import type { ProjectDetail } from "@/components/ProjectModal";
 
-const EMAIL = "josemariaalberobelamendia@gmail.com";
+const FrozenKeyboard = dynamic(() => import("@/components/FrozenKeyboard"), {
+  ssr: false,
+});
+const ProjectModal = dynamic(() => import("@/components/ProjectModal"), {
+  ssr: false,
+});
+const TechText = dynamic(() => import("@/components/TechText"), {
+  ssr: false,
+});
 
-// Localised content lives in `{ es, en }` objects inside these arrays so the
-// page can be a straightforward array.map() at render time. Tech names stay
-// as plain strings (they're brand names, not localised).
-type Localised = { es: string; en: string };
-
-type Project = ProjectDetail & {
-  align: "left" | "right";
-  section: "project1" | "project2" | "project3" | "project4";
-};
-
-const projects: Project[] = [
-  {
-    num: "01",
-    name: {
-      es: "Contestador IA de Reseñas Google",
-      en: "AI Responder for Google Reviews",
-    },
-    stack: [
-      "Next.js",
-      "FastAPI",
-      "Python",
-      "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
-    ],
-    desc: {
-      es: "SaaS que genera respuestas personalizadas a reseñas de Google Business Profile con IA, manteniendo el tono de la marca.",
-      en: "SaaS that generates personalised replies to Google Business Profile reviews with AI while keeping the brand tone.",
-    },
-    details: {
-      es: "Plataforma orientada a negocios locales en España para gestionar sus reseñas de Google Business Profile. El sistema hace polling cada 15 minutos, llama a Claude para generar respuestas alineadas con el tono de marca y las publica automáticamente (o las manda a revisión). Incluye Stripe con suscripciones y Customer Portal, autenticación con Google OAuth + PKCE, alertas por email/SMS para reseñas negativas y un dashboard con métricas.",
-      en: "A platform for local businesses in Spain to manage their Google Business Profile reviews. The system polls every 15 minutes, uses Claude to draft replies in the brand's tone and publishes them automatically (or sends them to review). Stripe handles subscriptions and Customer Portal, auth is Google OAuth with PKCE, and negative reviews fire email/SMS alerts. Dashboard with metrics included.",
-    },
-    url: "https://revio.txemaalbero.com/",
-    media: [
-      "/projects/revio/landing.png",
-      "/projects/revio/dashboard.png",
-      "/projects/revio/alertas.png",
-      "/projects/revio/analiticas.png",
-      "/projects/revio/negocios.png",
-      "/projects/revio/analiticas-ia.png",
-    ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql"],
-    align: "left",
-    section: "project1",
-  },
-  {
-    num: "02",
-    name: {
-      es: "Control de Temperaturas APPCC",
-      en: "HACCP Temperature Control",
-    },
-    stack: [
-      "Next.js 16",
-      "FastAPI",
-      "Python",
-      "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
-    ],
-    desc: {
-      es: "App para restaurantes que digitaliza el registro de temperaturas APPCC y genera planes e informes automáticos para inspecciones sanitarias.",
-      en: "App for restaurants that digitises HACCP temperature logs and auto-generates plans and reports for food safety inspections.",
-    },
-    details: {
-      es: "Digitaliza el control APPCC completo de un restaurante: registros de temperatura, trazabilidad, alérgenos y generación asistida por IA de los planes HACCP. Integración con Open Food Facts para importar alérgenos, MFA en la autenticación, multi-idioma con next-intl y pagos por suscripción con Stripe. Backend 100% async con FastAPI + SQLAlchemy y tareas en Celery.",
-      en: "Full HACCP digitisation for a restaurant: temperature logs, traceability, allergens, and AI-assisted generation of HACCP plans. Integrates with Open Food Facts for allergens, MFA-protected auth, i18n with next-intl, subscription billing with Stripe. Fully async backend with FastAPI + SQLAlchemy and Celery workers.",
-    },
-    url: "https://aptia.txemaalbero.com/",
-    media: [
-      "/projects/aptia/landing.png",
-      "/projects/aptia/panel.png",
-      "/projects/aptia/registros.png",
-      "/projects/aptia/carta-alergenos.png",
-      "/projects/aptia/inspeccion.png",
-      "/projects/aptia/cuestionario.png",
-    ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql", "typescript"],
-    badge: { es: "En desarrollo", en: "In progress" },
-    align: "right",
-    section: "project2",
-  },
-  {
-    num: "03",
-    name: {
-      es: "Gestor de Finanzas Personales",
-      en: "Personal Finance Tracker",
-    },
-    stack: [
-      "Django",
-      "Python",
-      "SQLite",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Chart.js",
-      "pandas",
-    ],
-    desc: {
-      es: "Dashboard para seguimiento de ingresos, gastos y objetivos de ahorro con visualizaciones gráficas, importación desde Excel e informes mensuales.",
-      en: "Dashboard to track income, expenses and savings goals with visual charts, Excel import and monthly reports.",
-    },
-    details: {
-      es: "Aplicación Django clásica (MVT) para finanzas personales: categorización de gastos, objetivos de ahorro, importación masiva desde Excel (xlsx/xls) y gráficos con Chart.js. Temas claro/oscuro hechos con CSS puro y sin dependencias frontend. Un proyecto que prioriza simplicidad y robustez: sin frameworks en el cliente, autenticación nativa de Django, base de datos SQLite.",
-      en: "Classic Django (MVT) app for personal finance: expense categorisation, savings goals, bulk import from Excel (xlsx/xls) and Chart.js-powered graphs. Light/dark themes in pure CSS with zero frontend dependencies. A project that favours simplicity and robustness: no client framework, Django's built-in auth, SQLite storage.",
-    },
-    github: "https://github.com/Txemalon/Gestor-de-gastos-personales",
-    media: [
-      "/projects/gestor-gastos/dashboard.png",
-      "/projects/gestor-gastos/wallets.png",
-      "/projects/gestor-gastos/transacciones.png",
-      "/projects/gestor-gastos/categorias.png",
-      "/projects/gestor-gastos/reportes.png",
-      "/projects/gestor-gastos/inversiones.png",
-    ],
-    highlights: ["python", "javascript", "html5", "css"],
-    align: "left",
-    section: "project3",
-  },
-  {
-    num: "04",
-    name: {
-      es: "Tienda online de dianas",
-      en: "Dartboards e-commerce",
-    },
-    stack: [
-      "Next.js 15",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Stripe",
-      "Framer Motion",
-    ],
-    desc: {
-      es: "E-commerce moderno para venta de dianas con pagos integrados, autenticación social, panel de administración y animaciones fluidas.",
-      en: "Modern e-commerce for dartboards with integrated payments, social auth, an admin panel and smooth animations.",
-    },
-    details: {
-      es: "Tienda online completa con catálogo, carrito y checkout con Stripe. NextAuth con Google OAuth y credenciales, rate limiting con Upstash Redis, validación con Zod y un panel de administración separado (AdminJS sobre Express, puerto 3001). Transiciones y microinteracciones con Framer Motion para darle un acabado más premium que una tienda al uso.",
-      en: "A full e-commerce with catalogue, cart and Stripe checkout. NextAuth with Google OAuth and credentials, Upstash Redis for rate limiting, Zod validation, and a separate admin panel (AdminJS on Express, port 3001). Framer Motion powers transitions and micro-interactions for a more premium feel than a typical shop.",
-    },
-    media: [
-      "/projects/dianas/packs.png",
-      "/projects/dianas/catalogo.png",
-    ],
-    highlights: ["nextdotjs", "react", "typescript", "tailwindcss", "postgresql"],
-    badge: { es: "En construcción", en: "Under construction" },
-    align: "right",
-    section: "project4",
-  },
-];
-
-const experiences: Array<{
-  role: Localised;
-  company: string;
-  period: Localised;
-  location: Localised;
-  summary: Localised;
-  bullets: Localised[];
-  stack: string[];
-}> = [
-  {
-    role: { es: "Tech Lead", en: "Tech Lead" },
-    company: "Activalink",
-    period: { es: "2023 — Presente", en: "2023 — Present" },
-    location: { es: "Alcoy, España", en: "Alcoy, Spain" },
-    summary: {
-      es: "Activalink implementa y adapta ERPs para pymes y grandes empresas. Desarrollo módulos y personalizaciones custom sobre Odoo, integraciones a medida y proyectos de implantación llave en mano. Lidero un equipo de 3 desarrolladores: nuestro trabajo se mide en tiempo ahorrado y errores evitados.",
-      en: "Activalink implements and customises ERPs for SMBs and large companies. I build custom modules and personalisations on top of Odoo, bespoke integrations, and end-to-end implementation projects. I lead a team of 3 developers: our work is measured in time saved and errors avoided.",
-    },
-    bullets: [
-      {
-        es: "OCR de facturas en Odoo — de 4 h/día a 30 min (−87 %).",
-        en: "Invoice OCR in Odoo — from 4 h/day down to 30 min (−87 %).",
-      },
-      {
-        es: "Logística con mapa interactivo — −60 % errores de seguimiento.",
-        en: "Interactive logistics map — −60 % tracking errors.",
-      },
-      {
-        es: "Conciliación automática — cierre contable de 3 días a medio día.",
-        en: "Automated reconciliation — monthly close from 3 days to half a day.",
-      },
-      {
-        es: "Dashboards financieros — detección temprana de facturas sin emitir.",
-        en: "Financial dashboards — early detection of uninvoiced orders.",
-      },
-    ],
-    stack: ["Odoo", "Python", "PostgreSQL", "Next.js", "TypeScript", "Docker"],
-  },
-];
-
-function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
+function pick(loc: Localised, lang: Lang): string {
   return loc[lang];
-}
-
-// Hero name split per word so each can rise independently. Whitespace
-// preserved as its own span so the line wraps naturally if needed.
-function HeroWord({
-  text,
-  delay,
-  className = "",
-}: {
-  text: string;
-  delay: number;
-  className?: string;
-}) {
-  return (
-    <span className={`hero-word ${className}`}>
-      <span style={{ animationDelay: `${delay}ms` }}>{text}</span>
-    </span>
-  );
 }
 
 export default function Home() {
   const { t, lang } = useLanguage();
   const isMobile = useIsMobile();
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectDetail | null>(
+    null
+  );
+
+  const scrollToSection = (section: string) => {
+    document
+      .querySelector<HTMLElement>(`[data-kb-section="${section}"]`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <SmoothScroll>
+      <LayerScrollLock />
       <div className="relative">
-        {/* Desktop: persistent 3D scene fullscreen behind content. On mobile
-            the canvas lives inside the hero instead (see below) so it scrolls
-            away and the rest of the page is clean, fast 2D. */}
+        {/* Desktop: persistent 3D scene fullscreen behind content */}
         {!isMobile && (
           <div className="fixed inset-0 z-0">
             <FrozenKeyboard />
@@ -262,32 +62,36 @@ export default function Home() {
               data-cursor="hover"
               className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap"
             >
-              Txema Albero
-            </span>
-            {/* Wrapper (not the pill itself) carries the hide: .status-pill
-                hard-sets display:inline-flex, which beats Tailwind's .hidden
-                due to CSS source order, so hiding must happen on a parent. */}
-            <span className="hidden md:inline-flex">
-              <span className="status-pill">{t("header.availability")}</span>
+              WI-Safe
             </span>
           </div>
           <div className="flex items-center gap-2 pointer-events-auto">
             <SeasonPicker />
-            <span className="hidden md:inline-flex">
-            <a
-              href="https://github.com/Txemalon/3d-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="hover"
-              className="frost-btn !py-1.5 !px-3 !text-xs"
-            >
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden>
-                <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
+            <span className="hidden md:inline-flex gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToSection("experience")}
+                data-cursor="hover"
+                className="frost-btn !py-1.5 !px-3 !text-xs"
+              >
+                {t("header.architectureBtn")}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("comparison")}
+                data-cursor="hover"
+                className="frost-btn !py-1.5 !px-3 !text-xs"
+              >
+                {t("header.compareBtn")}
+              </button>
+              <Link
+                href="/contact"
+                data-cursor="hover"
+                className="frost-btn frost-btn--primary !py-1.5 !px-3 !text-xs"
+              >
+                {t("header.contactBtn")}
+              </Link>
             </span>
-            <LanguagePicker />
           </div>
         </header>
 
@@ -299,8 +103,6 @@ export default function Home() {
             data-kb-section="hero"
             className="min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14"
           >
-            {/* Mobile-only 3D centerpiece. Lives inside the hero (scrolls away
-                with it) and takes pointer events so keycaps are tappable. */}
             {isMobile && (
               <div className="w-full h-[34vh] mt-12 -mb-4 pointer-events-auto">
                 <FrozenKeyboard mobile />
@@ -313,111 +115,92 @@ export default function Home() {
               >
                 {t("hero.greeting")}
               </p>
-              <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-bold tracking-[-0.03em] text-ice-50 leading-[0.92] whitespace-nowrap">
-                <HeroWord text="Txema" delay={120} />
-                <br />
-                <HeroWord text="Albero" delay={260} className="text-ice-400" />
-              </h1>
+              <div className="w-full max-w-2xl h-[130px] sm:h-[165px] md:h-[200px] -ml-2 sm:-ml-4 text-ice-50 pointer-events-auto">
+                <TechText
+                  text="WI-Safe"
+                  fontWeight={500}
+                  fontSize={150}
+                  align="left"
+                  color="currentColor"
+                  accentColor="currentColor"
+                  reveal="letter"
+                  dashLength={4}
+                  dashGap={2}
+                  specks={15}
+                  intro="none"
+                  introDuration={2}
+                  clickKick
+                  guides={false}
+                  speed={0.8}
+                  bounce={0.5}
+                />
+              </div>
               <p
-                className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
-                style={{ ["--d" as string]: "520ms" }}
+                className="mt-8 text-base sm:text-lg md:text-xl text-ice-100 font-medium max-w-xl leading-relaxed fade-in-up"
+                style={{ ["--d" as string]: "460ms" }}
               >
                 {t("hero.roleLine")}
-                <br />
+              </p>
+              <p
+                className="mt-3 text-sm sm:text-base text-ice-300 max-w-xl leading-relaxed fade-in-up"
+                style={{ ["--d" as string]: "560ms" }}
+              >
                 {t("hero.tagline")}
               </p>
-
-              {/* CTAs */}
-              <div
-                className="mt-10 flex flex-wrap items-center gap-3 pointer-events-auto fade-in-up"
-                style={{ ["--d" as string]: "700ms" }}
-              >
-                <a
-                  href={lang === "en" ? "/cv_en.pdf" : "/cv.pdf"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-btn frost-btn--primary"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
-                    <path d="M14 3v5h5" />
-                  </svg>
-                  {t("hero.cv")}
-                </a>
-                <button
-                  type="button"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-btn"
-                  onClick={() =>
-                    document
-                      .querySelector<HTMLElement>(
-                        '[data-kb-section="contact"]'
-                      )
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                  }
-                >
-                  {t("hero.hire")}
-                </button>
-                {/* Mobile-only full-width break: forces the social icons onto
-                    their own row below the two primary buttons. Hidden on md+
-                    so desktop keeps everything on a single line. */}
-                <div className="basis-full h-0 md:hidden" aria-hidden />
-                <a
-                  href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-icon"
-                  aria-label="LinkedIn"
-                >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
-                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.4 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 6.99V22h-4.56v-6.59c0-1.57-.03-3.6-2.19-3.6-2.19 0-2.53 1.71-2.53 3.48V22H7.62V8z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://github.com/Txemalon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  data-magnetic
-                  className="frost-icon"
-                  aria-label="GitHub"
-                >
-                  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden>
-                    <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-                  </svg>
-                </a>
-              </div>
             </div>
 
-            {/* Animated scroll indicator at bottom */}
+            {/* Bouncy 2D scroll-down arrow */}
             <div
-              className="mt-10 md:mt-auto flex items-center gap-3 fade-in-up"
-              style={{ ["--d" as string]: "900ms" }}
+              className="mt-10 md:mt-auto pointer-events-auto fade-in-up"
+              style={{ ["--d" as string]: "750ms" }}
             >
-              <span className="scroll-indicator">
-                <span>{t("hero.scroll")}</span>
-                <span className="scroll-indicator__rail" />
-              </span>
-              <span className="text-[11px] uppercase tracking-[0.25em] text-ice-400 hidden sm:inline">
-                {t("hero.keysHint")}
-              </span>
+              <button
+                type="button"
+                onClick={() => scrollToSection("stack")}
+                data-cursor="hover"
+                data-magnetic
+                className="inline-flex items-center justify-center p-2 bg-transparent border-0 text-ice-200 hover:text-ice-50 cursor-pointer transition-colors"
+                aria-label="Scroll down"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                  className="animate-bounce"
+                  aria-hidden
+                >
+                  {/* Top dotted chevron pointing down */}
+                  <circle cx="4" cy="4" r="1.1" />
+                  <circle cx="6" cy="6" r="1.1" />
+                  <circle cx="8" cy="8" r="1.1" />
+                  <circle cx="10" cy="10" r="1.1" />
+                  <circle cx="12" cy="12" r="1.1" />
+                  <circle cx="14" cy="10" r="1.1" />
+                  <circle cx="16" cy="8" r="1.1" />
+                  <circle cx="18" cy="6" r="1.1" />
+                  <circle cx="20" cy="4" r="1.1" />
+                  {/* Bottom dotted chevron pointing down */}
+                  <circle cx="4" cy="9.5" r="1.1" />
+                  <circle cx="6" cy="11.5" r="1.1" />
+                  <circle cx="8" cy="13.5" r="1.1" />
+                  <circle cx="10" cy="15.5" r="1.1" />
+                  <circle cx="12" cy="17.5" r="1.1" />
+                  <circle cx="14" cy="15.5" r="1.1" />
+                  <circle cx="16" cy="13.5" r="1.1" />
+                  <circle cx="18" cy="11.5" r="1.1" />
+                  <circle cx="20" cy="9.5" r="1.1" />
+                </svg>
+              </button>
             </div>
           </section>
 
-          {/* Stack — desktop relies on the 200vh scroll + sticky title while
-              the keyboard does the talking on hover. On mobile (md:) that
-              choreography is gone, so we drop the tall scroll and render a
-              real, legible skills grid with the same taglines. */}
+          {/* 15 Core Engines (3D Keyboard interactive showcase) */}
           <section
             data-kb-section="stack"
-            className="relative md:min-h-[200vh] p-6 sm:p-10 md:p-14"
+            className="relative md:min-h-[220vh] p-6 sm:p-10 md:p-14"
           >
-            <div className="relative md:h-[150vh]">
+            <div className="relative md:h-[160vh]">
               <div className="md:sticky md:top-28 text-center">
                 <Reveal>
                   <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
@@ -432,8 +215,6 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              {/* Mobile skills grid (recovers the hover interaction as static
-                  content the keyboard can't surface on touch). */}
               {isMobile && (
                 <div className="md:hidden mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pointer-events-auto">
                   {SKILLS_FLAT.map((s) => (
@@ -466,93 +247,35 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Experience — title is sticky at top-24 (feels anchored) but sits
-              BEHIND the cards (z-0 vs. card wrapper's z-10), so as you scroll
-              the card slides over the title. The section has no extra filler
-              beyond the cards, so when you scroll past the last card the
-              section ends and the title un-pins and exits the viewport at the
-              same time — giving the "anchored then both disappear" feel. */}
+          {/* The Lifecycle (8-stage pipeline + REASSESS loop) */}
           <section
             data-kb-section="experience"
-            className="relative p-6 sm:p-10 md:p-14 pb-24"
+            className="relative min-h-screen flex flex-col justify-start pt-28 sm:pt-32 pb-12"
           >
-            <div className="sticky top-24 sm:top-28 text-center mb-12 sm:mb-16 z-0">
+            <div className="text-center mb-2 px-6 sm:px-10 md:px-14 relative z-10">
               <Reveal>
-                <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
+                <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] text-ice-50 leading-[0.95]">
                   {t("experience.title")}
                 </h2>
               </Reveal>
               <Reveal delay={120}>
-                <p className="mt-3 text-sm sm:text-base text-ice-300">
+                <p className="mt-2 text-xs sm:text-sm text-ice-300 max-w-2xl mx-auto">
                   {t("experience.subtitle")}
                 </p>
               </Reveal>
             </div>
 
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              {experiences.map((exp, idx) => (
-                <Reveal
-                  key={`${exp.company}-${idx}`}
-                  delay={idx * 120}
-                  as="article"
-                  className="relative rounded-2xl bg-ink-1/75 backdrop-blur-md border border-ink-3 p-6 sm:p-8 md:p-10 pointer-events-auto shadow-[0_8px_40px_-20px_rgba(0,0,0,0.6)]"
-                >
-                  <header className="flex flex-wrap items-start justify-between gap-3 mb-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-ice-50 tracking-tight">
-                        {pick(exp.role, lang)}
-                      </h3>
-                      <p className="text-ice-400 font-medium mt-1">
-                        {exp.company}
-                        <span className="text-ice-500/80 font-normal">
-                          {" · "}
-                          {pick(exp.location, lang)}
-                        </span>
-                      </p>
-                    </div>
-                    <span className="font-mono text-xs text-ice-100 px-3 py-1 rounded-full border border-ice-700/70 bg-ink-2/60 whitespace-nowrap">
-                      {pick(exp.period, lang)}
-                    </span>
-                  </header>
-
-                  <p className="text-ice-200 leading-relaxed mb-5">
-                    {pick(exp.summary, lang)}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-6">
-                    {exp.bullets.map((b, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-ice-100 leading-relaxed"
-                      >
-                        <span className="mt-[0.65em] flex-none w-1.5 h-1.5 rounded-full bg-ice-400" />
-                        <span>{pick(b, lang)}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {exp.stack.map((s) => (
-                      <span
-                        key={s}
-                        data-cursor="hover"
-                        className="frost-chip"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-              ))}
+            <div className="relative z-10 w-full">
+              <LifecycleFlow />
             </div>
           </section>
 
-          {/* Projects */}
-          {projects.map((p) => (
+          {/* 4 Architecture Pillars */}
+          {PILLARS.map((p) => (
             <section
               key={p.num}
               data-kb-section={p.section}
-              data-kb-highlights={(p.highlights ?? []).join(",")}
+              data-kb-highlights={p.highlights.join(",")}
               className="relative py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
             >
               <span
@@ -568,11 +291,7 @@ export default function Home() {
                 className={
                   p.align === "left"
                     ? "max-w-xl relative"
-                    : // Right-aligned cards get extra right padding on md+ so
-                      // the action buttons ("Ver más") don't sit under the
-                      // fixed SectionNav dots on the right edge. On mobile they
-                      // collapse to a normal left-aligned full-width card.
-                      "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
+                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
                 }
               >
                 <Reveal>
@@ -587,7 +306,7 @@ export default function Home() {
                 </Reveal>
                 {p.badge ? (
                   <Reveal delay={140}>
-                    <span className="inline-block text-[10px] uppercase tracking-widest text-ice-300 border border-ice-700 rounded-full px-2 py-0.5 mb-4">
+                    <span className="inline-block text-[10px] uppercase tracking-widest text-ice-300 border border-ice-700 rounded-full px-2.5 py-0.5 mb-4">
                       {pick(p.badge, lang)}
                     </span>
                   </Reveal>
@@ -651,8 +370,33 @@ export default function Home() {
             </section>
           ))}
 
-          {/* Contact — copy pinned to the left so the (large, hero-posed)
-              keyboard on the right has room to bob its random keys. */}
+          {/* Competitive Comparison Matrix */}
+          <section
+            data-kb-section="comparison"
+            className="relative py-24 p-6 sm:p-10 md:p-14"
+          >
+            <div className="max-w-6xl mx-auto">
+              <Reveal>
+                <p className="font-mono text-sm text-ice-400 mb-3">
+                  {t("comparison.kicker")}
+                </p>
+              </Reveal>
+              <Reveal delay={80}>
+                <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ice-50 mb-4">
+                  {t("comparison.title")}
+                </h2>
+              </Reveal>
+              <Reveal delay={140}>
+                <p className="text-ice-200 max-w-3xl mb-10 leading-relaxed">
+                  {t("comparison.subtitle")}
+                </p>
+              </Reveal>
+
+              <ComparisonMatrix />
+            </div>
+          </section>
+
+          {/* Platform & Trust Closing Section */}
           <section
             data-kb-section="contact"
             className="relative py-24 md:min-h-screen flex flex-col justify-center p-6 sm:p-10 md:p-14 overflow-hidden"
@@ -669,45 +413,55 @@ export default function Home() {
                 </h2>
               </Reveal>
               <Reveal delay={160}>
-                <p className="text-ice-200 mb-10">{t("contact.body")}</p>
+                <p className="text-ice-200 mb-8 leading-relaxed">
+                  {t("contact.body")}
+                </p>
               </Reveal>
+
+              <Reveal delay={200}>
+                <div className="flex flex-wrap gap-1.5 mb-8">
+                  {[
+                    "Home Wi-Fi",
+                    "University",
+                    "Hotels",
+                    "Airports",
+                    "Cafés",
+                    "Public Hotspots",
+                    "Cellular",
+                  ].map((env) => (
+                    <span key={env} className="frost-chip">
+                      {env}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
+
               <Reveal delay={240}>
                 <div className="flex flex-wrap gap-3 pointer-events-auto">
-                  <CopyEmail
-                    email={EMAIL}
+                  <Link
+                    href="/contact"
+                    data-cursor="hover"
+                    data-magnetic
                     className="frost-btn frost-btn--primary"
                   >
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="M3 7l9 6 9-6" />
-                    </svg>
-                    {t("contact.copyEmail")}
-                  </CopyEmail>
-                  <a
-                    href={`mailto:${EMAIL}`}
+                    {t("contact.contactCta")}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("experience")}
                     data-cursor="hover"
                     className="frost-btn"
                   >
-                    {t("contact.openMail")}
-                  </a>
-                  <a
-                    href="https://github.com/Txemalon"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {t("contact.exploreLifecycle")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("comparison")}
                     data-cursor="hover"
                     className="frost-btn"
                   >
-                    {t("contact.github")}
-                  </a>
-                  <a
-                    href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="hover"
-                    className="frost-btn"
-                  >
-                    {t("contact.linkedin")}
-                  </a>
+                    {t("contact.viewMatrix")}
+                  </button>
                 </div>
               </Reveal>
             </div>
@@ -719,10 +473,12 @@ export default function Home() {
           </section>
         </main>
 
-        <ProjectModal
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
-        />
+        {activeProject && (
+          <ProjectModal
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        )}
       </div>
     </SmoothScroll>
   );

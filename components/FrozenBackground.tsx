@@ -7,10 +7,9 @@ import { useSeason } from "@/components/SeasonProvider";
 // paint each flake at its own per-flake alpha, so we strip the authored
 // alpha and reassemble with the alpha we want. If parsing fails we fall
 // back to the input string unchanged (good enough for one bad frame).
-function particleRgba(base: string, alpha: number): string {
+function parseRgbPrefix(base: string): string | null {
   const m = base.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-  if (!m) return base;
-  return `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha.toFixed(3)})`;
+  return m ? `rgba(${m[1]}, ${m[2]}, ${m[3]}, ` : null;
 }
 
 // Fixed full-viewport background that sits behind everything (including the
@@ -32,7 +31,9 @@ export default function FrozenBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const particlePrefix = parseRgbPrefix(particleColor);
+    const haloPrefix = parseRgbPrefix(haloColor);
+    const dpr = 1;
     let w = window.innerWidth;
     let h = window.innerHeight;
 
@@ -51,7 +52,7 @@ export default function FrozenBackground() {
 
     const seed = () => {
       // Density tuned to viewport area, capped on either end.
-      const target = Math.min(140, Math.max(50, Math.floor((w * h) / 18000)));
+      const target = Math.min(75, Math.max(35, Math.floor((w * h) / 30000)));
       flakes = Array.from({ length: target }, () => makeFlake(true));
     };
 
@@ -132,14 +133,18 @@ export default function FrozenBackground() {
         const py = f.y - ty * 12 * depth;
 
         ctx.beginPath();
-        ctx.fillStyle = particleRgba(particleColor, f.alpha);
+        ctx.fillStyle = particlePrefix
+          ? `${particlePrefix}${f.alpha.toFixed(2)})`
+          : particleColor;
         ctx.arc(px, py, f.r, 0, Math.PI * 2);
         ctx.fill();
 
         // Soft halo on the larger flakes.
         if (f.r > 1.6) {
           ctx.beginPath();
-          ctx.fillStyle = particleRgba(haloColor, f.alpha * 0.2);
+          ctx.fillStyle = haloPrefix
+            ? `${haloPrefix}${(f.alpha * 0.2).toFixed(2)})`
+            : haloColor;
           ctx.arc(px, py, f.r * 3, 0, Math.PI * 2);
           ctx.fill();
         }
