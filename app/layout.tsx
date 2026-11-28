@@ -52,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       translate="no"
-      className={`${elsieSwash.variable} h-full antialiased notranslate`}
+      className={`${elsieSwash.variable} ${elsieSwash.className} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>
@@ -63,7 +63,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
       <body
-        className="min-h-full flex flex-col"
+        className={`${elsieSwash.className} min-h-full flex flex-col`}
         suppressHydrationWarning
       >
         <LanguageProvider>
