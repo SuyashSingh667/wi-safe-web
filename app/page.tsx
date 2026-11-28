@@ -101,14 +101,50 @@ export default function Home() {
           {/* Hero */}
           <section
             data-kb-section="hero"
-            className="min-h-screen flex flex-col items-center justify-between pt-12 sm:pt-16 pb-10 px-6 sm:px-10 md:px-14"
+            className="relative min-h-screen flex flex-col items-center justify-between pt-10 sm:pt-14 pb-8 px-6 sm:px-10 md:px-14 overflow-hidden"
           >
-            <div className="w-full max-w-6xl flex flex-col items-center text-center mt-0">
-              <div className="w-full h-[220px] sm:h-[290px] md:h-[360px] text-ice-50 pointer-events-auto">
+            {/* Subtle architectural radar reticle behind the 3D centerpiece */}
+            <svg
+              aria-hidden
+              viewBox="0 0 800 800"
+              className="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[560px] sm:w-[740px] md:w-[860px] h-[560px] sm:h-[740px] md:h-[860px] text-ice-400/20"
+            >
+              <circle
+                cx="400"
+                cy="400"
+                r="360"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="270"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="180"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="2 6"
+              />
+              <line x1="20" y1="400" x2="780" y2="400" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 8" />
+              <line x1="400" y1="20" x2="400" y2="780" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 8" />
+            </svg>
+
+            <div className="relative z-10 w-full max-w-7xl flex flex-col items-center text-center mt-0">
+              <div className="w-full h-[240px] sm:h-[320px] md:h-[400px] text-ice-50 pointer-events-auto">
                 <TechText
                   text="WI-Safe"
-                  fontWeight={500}
-                  fontSize={360}
+                  fontWeight={600}
+                  fontSize={440}
                   align="center"
                   color="currentColor"
                   accentColor="currentColor"
@@ -126,23 +162,25 @@ export default function Home() {
               </div>
 
               {isMobile && (
-                <div className="w-full h-[36vh] mt-4 pointer-events-auto">
+                <div className="w-full h-[36vh] mt-2 pointer-events-auto">
                   <FrozenKeyboard mobile />
                 </div>
               )}
             </div>
 
-            {/* Bouncy 2D scroll-down arrow */}
-            <div
-              className="pointer-events-auto fade-in-up"
-              style={{ ["--d" as string]: "750ms" }}
-            >
+            {/* Bottom architectural bar: left specs · center arrow · right specs */}
+            <div className="relative z-10 w-full max-w-7xl flex items-end justify-center md:justify-between gap-6 fade-in-up" style={{ ["--d" as string]: "750ms" }}>
+              <div className="hidden md:flex flex-col gap-1 text-left font-mono text-[10px] uppercase tracking-[0.24em] text-ice-400">
+                <span className="text-ice-200">Observe · Measure · Protect</span>
+                <span>Android · iOS · Cross-Layer</span>
+              </div>
+
               <button
                 type="button"
                 onClick={() => scrollToSection("stack")}
                 data-cursor="hover"
                 data-magnetic
-                className="inline-flex items-center justify-center p-2 bg-transparent border-0 text-ice-200 hover:text-ice-50 cursor-pointer transition-colors"
+                className="pointer-events-auto inline-flex items-center justify-center p-2 bg-transparent border-0 text-ice-200 hover:text-ice-50 cursor-pointer transition-colors"
                 aria-label="Scroll down"
               >
                 <svg
@@ -175,6 +213,11 @@ export default function Home() {
                   <circle cx="20" cy="9.5" r="1.1" />
                 </svg>
               </button>
+
+              <div className="hidden md:flex flex-col gap-1 text-right font-mono text-[10px] uppercase tracking-[0.24em] text-ice-400">
+                <span className="text-ice-200">15 Engines · 8-Stage Loop</span>
+                <span>Vendici Studios</span>
+              </div>
             </div>
           </section>
 

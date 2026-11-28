@@ -40,9 +40,9 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     pitch: Math.PI * 0.18,
     roll: 0,
     posX: 0,
-    posY: -0.15,
+    posY: -0.12,
     posZ: 0,
-    scale: 1.08,
+    scale: 1.15,
   },
   stack: {
     // Naresh's reference: keyboard lives in the lower-right, moderate
