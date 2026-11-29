@@ -136,7 +136,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-elsie-swash), Georgia, serif;
-  overflow-x: clip;
+  overflow-x: hidden;
   transition: background 600ms ease, color 600ms ease;
 }
 
@@ -273,9 +273,9 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(19, 31, 58, 0.55);
   color: var(--ice-100);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(166, 197, 228, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
@@ -354,9 +354,9 @@ body {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.625rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(19, 31, 58, 0.55);
   color: var(--ice-100);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(166, 197, 228, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
@@ -384,16 +384,16 @@ body {
   padding: 0.3rem 0.65rem;
   border-radius: 9999px;
   color: var(--ice-100);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(19, 31, 58, 0.82);
+  border: 1px solid rgba(166, 197, 228, 0.22);
   transition: transform 220ms ease, border-color 220ms ease,
     color 220ms ease, background 220ms ease;
 }
 .frost-chip:hover {
   transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(207, 224, 242, 0.55);
   color: var(--ice-50);
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(31, 72, 116, 0.55);
 }
 
 /* ─── Status pill ─────────────────────────────────────────────────────── */
@@ -530,10 +530,11 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1.5rem;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(19, 31, 58, 0.92), rgba(10, 20, 40, 0.96));
+  border: 1px solid rgba(166, 197, 228, 0.25);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   transform: translate3d(0, 14px, 0) scale(0.975);
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   outline: none;

@@ -183,22 +183,11 @@ export default function LayerScrollLock() {
       }
     };
 
-    const onBypass = () => {
-      const st = stateRef.current;
-      st.cooldownUntil = performance.now() + 1400;
-      st.activeLayer = null;
-      st.lastSnapped = null;
-      st.count = 0;
-      st.dir = 0;
-    };
-
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("scroll", detectAndSnapOnScroll, { passive: true });
-    window.addEventListener("wisafe:scroll-bypass", onBypass);
     return () => {
       window.removeEventListener("wheel", onWheel, { capture: true });
       window.removeEventListener("scroll", detectAndSnapOnScroll);
-      window.removeEventListener("wisafe:scroll-bypass", onBypass);
     };
   }, [lenis, isMobile]);
 
