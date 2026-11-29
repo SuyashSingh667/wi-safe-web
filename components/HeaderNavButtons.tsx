@@ -1,21 +1,15 @@
-/* From Uiverse.io by mahiatlinux - https://uiverse.io/mahiatlinux/stupid-vampirebat-53
- * MIT License, Copyright (c) Cksunandh (Sunandh ck), mahiatlinux (Maheswar Kumar) */
-
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { useRouter } from "next/navigation";
-import "./HeaderNavButtons.css";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 
-type NavKey = "lifecycle" | "compare" | "contact";
+type NavKey = "lifecycle" | "compare";
 
 export default function HeaderNavButtons({
   onScrollToSection,
 }: {
   onScrollToSection: (section: string) => void;
 }) {
-  const router = useRouter();
-  const groupId = useId();
   const [selected, setSelected] = useState<NavKey | null>(null);
 
   useEffect(() => {
@@ -45,64 +39,54 @@ export default function HeaderNavButtons({
       setSelected(null);
     };
 
+    syncOnScroll();
     window.addEventListener("scroll", syncOnScroll, { passive: true });
     return () => window.removeEventListener("scroll", syncOnScroll);
   }, []);
 
-  const handleSelect = (key: NavKey) => {
-    setSelected(key);
-    if (key === "lifecycle") {
-      onScrollToSection("experience");
-    } else if (key === "compare") {
-      onScrollToSection("comparison");
-    } else {
-      router.push("/contact");
-    }
-  };
+  const linkClass = (active: boolean) =>
+    `text-sm tracking-wide transition-colors cursor-pointer bg-transparent border-0 p-0 ${
+      active
+        ? "text-ice-50 underline underline-offset-4"
+        : "text-ice-200/80 hover:text-ice-50"
+    }`;
 
   return (
-    <div
-      className="hdr-band-group"
-      role="radiogroup"
+    <nav
       aria-label="Primary navigation"
+      className="flex items-center gap-7"
     >
-      <div className="hdr-band-rack">
-        <label className="hdr-band-label" data-cursor="hover">
-          <input
-            type="radio"
-            name={`hdr-band-${groupId}`}
-            value="lifecycle"
-            className="hdr-band-input"
-            checked={selected === "lifecycle"}
-            onChange={() => handleSelect("lifecycle")}
-          />
-          <span>Lifecycle</span>
-        </label>
+      <button
+        type="button"
+        onClick={() => {
+          setSelected("lifecycle");
+          onScrollToSection("experience");
+        }}
+        data-cursor="hover"
+        className={linkClass(selected === "lifecycle")}
+      >
+        Lifecycle
+      </button>
 
-        <label className="hdr-band-label" data-cursor="hover">
-          <input
-            type="radio"
-            name={`hdr-band-${groupId}`}
-            value="compare"
-            className="hdr-band-input"
-            checked={selected === "compare"}
-            onChange={() => handleSelect("compare")}
-          />
-          <span>Compare</span>
-        </label>
+      <button
+        type="button"
+        onClick={() => {
+          setSelected("compare");
+          onScrollToSection("comparison");
+        }}
+        data-cursor="hover"
+        className={linkClass(selected === "compare")}
+      >
+        Compare
+      </button>
 
-        <label className="hdr-band-label" data-cursor="hover">
-          <input
-            type="radio"
-            name={`hdr-band-${groupId}`}
-            value="contact"
-            className="hdr-band-input"
-            checked={selected === "contact"}
-            onChange={() => handleSelect("contact")}
-          />
-          <span>Contact Me</span>
-        </label>
-      </div>
-    </div>
+      <Link
+        href="/contact"
+        data-cursor="hover"
+        className={linkClass(false)}
+      >
+        Contact Me
+      </Link>
+    </nav>
   );
 }
