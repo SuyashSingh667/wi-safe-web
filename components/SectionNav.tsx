@@ -76,8 +76,9 @@ export default function SectionNav() {
       `[data-kb-section="${id}"]`
     );
     if (!target) return;
+    window.dispatchEvent(new Event("wisafe:scroll-bypass"));
     if (lenis) {
-      lenis.scrollTo(target, { duration: 1.0 });
+      lenis.scrollTo(target, { duration: 1.0, force: true });
     } else {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }

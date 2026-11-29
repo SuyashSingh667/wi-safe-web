@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useSeason } from "@/components/SeasonProvider";
 import type { Lang } from "@/lib/i18n";
 import type { PillarDetail, Localised } from "@/lib/wisafe-data";
 
@@ -19,6 +20,8 @@ function pick(loc: Localised, lang: Lang): string {
 
 export default function ProjectModal({ project, onClose }: Props) {
   const { t, lang } = useLanguage();
+  const { id } = useSeason();
+  const isGreen = id === "spring";
   const dialogRef = useRef<HTMLDivElement>(null);
   const open = project !== null;
   const lenis = useLenis();
@@ -53,12 +56,22 @@ export default function ProjectModal({ project, onClose }: Props) {
   }, [open]);
 
   const jumpTo = (section: string) => {
+    window.dispatchEvent(new Event("wisafe:scroll-bypass"));
     onClose();
-    setTimeout(() => {
-      document
-        .querySelector<HTMLElement>(`[data-kb-section="${section}"]`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 120);
+    requestAnimationFrame(() => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      lenis?.start();
+      const target = document.querySelector<HTMLElement>(
+        `[data-kb-section="${section}"]`
+      );
+      if (!target) return;
+      if (lenis) {
+        lenis.scrollTo(target, { duration: 1.0, force: true });
+      } else {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   };
 
   return (
@@ -79,7 +92,13 @@ export default function ProjectModal({ project, onClose }: Props) {
         data-lenis-prevent
       >
         {project && (
-          <>
+          <div
+            className={`relative flex flex-col w-full h-full max-h-[90vh] min-h-0 rounded-3xl border border-white/25 ring-1 ring-inset ring-white/20 backdrop-blur-xl shadow-[0_32px_90px_-16px_rgba(0,0,0,0.85),0_0_40px_-10px_rgba(166,197,228,0.16),inset_0_1px_0_rgba(255,255,255,0.3)] [text-shadow:0_1px_10px_rgba(3,8,18,0.85)] ${
+              isGreen
+                ? "bg-gradient-to-br from-white/[0.08] via-[#04140a]/45 to-[#030d06]/60"
+                : "bg-gradient-to-br from-white/[0.08] via-[#061224]/45 to-[#040a16]/60"
+            }`}
+          >
             <button
               type="button"
               onClick={onClose}
@@ -103,11 +122,11 @@ export default function ProjectModal({ project, onClose }: Props) {
 
             <div className="project-modal__body">
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className="font-mono text-xs text-ice-400">
+                <span className="font-mono text-xs text-ice-300">
                   {project.num} · {t("projects.kicker")}
                 </span>
                 {project.badge ? (
-                  <span className="text-[10px] uppercase tracking-widest text-ice-300 border border-ice-700 rounded-full px-2.5 py-0.5">
+                  <span className="text-[10px] uppercase tracking-widest text-ice-200 border border-white/25 bg-white/5 rounded-full px-2.5 py-0.5">
                     {pick(project.badge, lang)}
                   </span>
                 ) : null}
@@ -120,7 +139,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 {pick(project.name, lang)}
               </h2>
 
-              <p className="text-sm sm:text-base text-ice-200 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-ice-100 leading-relaxed mb-6">
                 {pick(project.details, lang)}
               </p>
 
@@ -129,22 +148,22 @@ export default function ProjectModal({ project, onClose }: Props) {
                 {project.subsystems.map((sub, i) => (
                   <div
                     key={i}
-                    className="rounded-xl bg-ink-2/60 border border-ink-3 p-4 flex flex-col justify-between gap-3"
+                    className="rounded-xl bg-white/[0.05] border border-white/15 backdrop-blur-sm p-4 flex flex-col justify-between gap-3"
                   >
                     <div>
                       <h3 className="text-sm font-semibold text-ice-50 mb-1.5">
                         {pick(sub.title, lang)}
                       </h3>
-                      <p className="text-xs text-ice-300 leading-relaxed mb-3">
+                      <p className="text-xs text-ice-200 leading-relaxed mb-3">
                         {pick(sub.summary, lang)}
                       </p>
                       <ul className="space-y-1 mb-3">
                         {sub.components.map((comp) => (
                           <li
                             key={comp}
-                            className="flex items-center gap-2 text-[11px] text-ice-200"
+                            className="flex items-center gap-2 text-[11px] text-ice-100"
                           >
-                            <span className="w-1 h-1 rounded-full bg-ice-400 flex-none" />
+                            <span className="w-1 h-1 rounded-full bg-ice-300 flex-none" />
                             <span>{comp}</span>
                           </li>
                         ))}
@@ -154,7 +173,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                       {sub.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-ink-1/80 border border-ice-700/60 text-ice-300"
+                          className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 border border-white/20 text-ice-200"
                         >
                           {tag}
                         </span>
@@ -165,7 +184,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
 
               <div className="mb-7">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-ice-400 mb-2.5">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-ice-300 mb-2.5">
                   {t("projects.stackLabel")}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -177,7 +196,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-ink-3">
+              <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/15">
                 <button
                   type="button"
                   onClick={() => jumpTo("comparison")}
@@ -207,7 +226,7 @@ export default function ProjectModal({ project, onClose }: Props) {
                 </button>
               </div>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
