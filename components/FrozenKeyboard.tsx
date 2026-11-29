@@ -39,9 +39,9 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     pitch: Math.PI * 0.18,
     roll: 0,
     posX: 0,
-    posY: -0.68,
+    posY: -0.62,
     posZ: 0,
-    scale: 1.42,
+    scale: 1.15,
   },
   stack: {
     // Naresh's reference: keyboard lives in the lower-right, moderate
@@ -53,7 +53,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 0,
     posY: -0.6,
     posZ: 0,
-    scale: 1.52,
+    scale: 1.3,
   },
   // Project 1 — text is left-aligned, so the keyboard slides to the RIGHT,
   // near the giant "01" watermark.
@@ -64,7 +64,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 1.5,
     posY: 0.2,
     posZ: 0,
-    scale: 1.02,
+    scale: 0.85,
   },
   // Project 2 — text is right-aligned, keyboard moves to the LEFT near "02".
   project2: {
@@ -74,7 +74,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: -1.65,
     posY: 0.2,
     posZ: 0,
-    scale: 1.02,
+    scale: 0.85,
   },
   // Project 3 — left-aligned again, keyboard right.
   project3: {
@@ -84,7 +84,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 1.5,
     posY: 0.2,
     posZ: 0,
-    scale: 1.02,
+    scale: 0.85,
   },
   // Project 4 — right-aligned, keyboard left.
   project4: {
@@ -94,7 +94,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: -1.65,
     posY: 0.2,
     posZ: 0,
-    scale: 1.02,
+    scale: 0.85,
   },
   experience: {
     yaw: Math.PI * 0.3,
@@ -103,7 +103,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 0,
     posY: -0.3,
     posZ: -1.4,
-    scale: 0.85,
+    scale: 0.72,
   },
   comparison: {
     yaw: Math.PI * 0.28,
@@ -112,7 +112,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 2.1,
     posY: -0.85,
     posZ: -0.6,
-    scale: 0.82,
+    scale: 0.7,
   },
   // Contact — mirrors the hero pose (same yaw/pitch/roll and scale) but
   // pushed to the right so the "¿Hablamos?" copy can sit on the left. The
@@ -125,7 +125,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     posX: 1.4,
     posY: 0,
     posZ: 0,
-    scale: 1.2,
+    scale: 1,
   },
 };
 
@@ -139,7 +139,7 @@ const MOBILE_STATE: KeyboardState = {
   posX: 0,
   posY: 0,
   posZ: 0,
-  scale: 1.75,
+  scale: 1.55,
 };
 
 // Track which data-kb-section element is currently most prominent on-screen.
