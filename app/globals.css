@@ -127,17 +127,23 @@
   --color-ice-500: var(--ice-500);
   --color-ice-600: var(--ice-600);
   --color-ice-700: var(--ice-700);
-  --font-sans: var(--font-elsie-swash);
-  --font-mono: var(--font-elsie-swash);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-elsie-swash), Georgia, serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   transition: background 600ms ease, color 600ms ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-elsie-swash), Georgia, serif;
 }
 
 ::selection {

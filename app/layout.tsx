@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Elsie_Swash_Caps } from "next/font/google";
+import { Elsie_Swash_Caps, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
@@ -14,6 +14,12 @@ import LanguageProvider, {
 const elsieSwash = Elsie_Swash_Caps({
   variable: "--font-elsie-swash",
   weight: ["400", "900"],
+  subsets: ["latin"],
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -51,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       translate="no"
-      className={`${elsieSwash.variable} ${elsieSwash.className} h-full antialiased notranslate`}
+      className={`${plusJakarta.variable} ${elsieSwash.variable} ${plusJakarta.className} h-full antialiased notranslate`}
       suppressHydrationWarning
     >
       <head>
@@ -62,7 +68,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
       </head>
       <body
-        className={`${elsieSwash.className} min-h-full flex flex-col`}
+        className={`${plusJakarta.className} min-h-full flex flex-col`}
         suppressHydrationWarning
       >
         <LanguageProvider>

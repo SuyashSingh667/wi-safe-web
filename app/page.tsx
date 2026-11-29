@@ -114,7 +114,10 @@ export default function Home() {
             </svg>
 
             <div className="relative z-0 w-full max-w-7xl flex flex-col items-center text-center mt-0">
-              <div className="w-full h-[240px] sm:h-[320px] md:h-[400px] text-ice-50 pointer-events-auto">
+              <div
+                className="w-full h-[240px] sm:h-[320px] md:h-[400px] text-ice-50 pointer-events-auto"
+                style={{ fontFamily: "var(--font-elsie-swash), Georgia, serif" }}
+              >
                 <TechText
                   text="WI-Safe"
                   fontWeight={900}
