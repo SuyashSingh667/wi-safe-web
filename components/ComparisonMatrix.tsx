@@ -114,31 +114,31 @@ export default function ComparisonMatrix() {
               : "bg-gradient-to-br from-white/[0.10] via-[#050f20]/45 to-[#040a16]/65"
           }`}
         >
-          <table className="w-full min-w-[700px] text-left border-collapse text-xs sm:text-sm">
+          <table className="w-full min-w-[780px] text-left border-collapse text-sm sm:text-base">
             <thead>
               <tr className="border-b border-ice-200/20">
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 py-3.5 px-4 font-semibold text-ice-50"
+                  className="sticky left-0 z-10 py-4 sm:py-5 px-5 sm:px-6 font-semibold text-ice-50"
                 >
                   Capability
                 </th>
                 <th
                   scope="col"
-                  className="py-3.5 px-4 font-semibold text-ice-50 bg-ice-300/10 border-x border-ice-200/20"
+                  className="py-4 sm:py-5 px-5 sm:px-6 font-semibold text-ice-50 bg-ice-300/10 border-x border-ice-200/20"
                 >
                   WI-Safe
                 </th>
-                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
+                <th scope="col" className="py-4 sm:py-5 px-5 sm:px-6 font-medium text-ice-200">
                   Fing
                 </th>
-                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
+                <th scope="col" className="py-4 sm:py-5 px-5 sm:px-6 font-medium text-ice-200">
                   NetSpot
                 </th>
-                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
+                <th scope="col" className="py-4 sm:py-5 px-5 sm:px-6 font-medium text-ice-200">
                   Cloudflare WARP
                 </th>
-                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
+                <th scope="col" className="py-4 sm:py-5 px-5 sm:px-6 font-medium text-ice-200">
                   Google VPN
                 </th>
               </tr>
@@ -154,13 +154,13 @@ export default function ComparisonMatrix() {
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 py-2.5 px-4 font-medium text-ice-50 border-r border-ice-200/15"
+                      className="sticky left-0 z-10 py-3.5 sm:py-4 px-5 sm:px-6 font-medium text-ice-50 border-r border-ice-200/15"
                     >
                       {pick(row.capability, lang)}
                     </th>
-                    <td className="py-2.5 px-4 bg-ice-300/10 border-x border-ice-200/15">
+                    <td className="py-3.5 sm:py-4 px-5 sm:px-6 bg-ice-300/10 border-x border-ice-200/15">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold ${
                           highlight
                             ? "bg-ice-200/20 text-ice-50 border border-ice-200/40"
                             : "text-ice-50"
@@ -169,16 +169,16 @@ export default function ComparisonMatrix() {
                         {wiVal}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 text-ice-100">
+                    <td className="py-3.5 sm:py-4 px-5 sm:px-6 text-ice-100">
                       {pick(row.fing, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-100">
+                    <td className="py-3.5 sm:py-4 px-5 sm:px-6 text-ice-100">
                       {pick(row.netSpot, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-100">
+                    <td className="py-3.5 sm:py-4 px-5 sm:px-6 text-ice-100">
                       {pick(row.warp, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-100">
+                    <td className="py-3.5 sm:py-4 px-5 sm:px-6 text-ice-100">
                       {pick(row.googleVpn, lang)}
                     </td>
                   </tr>

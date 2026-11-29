@@ -378,7 +378,7 @@ export default function Home() {
             data-kb-section="comparison"
             className="relative z-20 py-24 p-6 sm:p-10 md:p-14"
           >
-            <div className="max-w-6xl mx-auto">
+            <div className="max-w-7xl mx-auto">
               <Reveal>
                 <p className="font-mono text-sm text-ice-400 mb-3">
                   {t("comparison.kicker")}
