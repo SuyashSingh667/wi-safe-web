@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import dynamic from "next/dynamic";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useSeason } from "@/components/SeasonProvider";
@@ -231,24 +231,6 @@ export default function LifecycleFlow() {
   const { lang } = useLanguage();
   const { id: seasonId } = useSeason();
   const isGreen = seasonId === "spring";
-  const hostRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const el = hostRef.current;
-    if (!el || mounted) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setMounted(true);
-          obs.disconnect();
-        }
-      },
-      { rootMargin: "700px 0px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [mounted]);
 
   const carouselItems = useMemo(
     () =>
@@ -262,23 +244,21 @@ export default function LifecycleFlow() {
   );
 
   return (
-    <div ref={hostRef} className="pointer-events-auto">
+    <div className="pointer-events-auto">
       <div className="relative w-full h-[68vh] min-h-[460px] max-h-[680px] overflow-hidden">
-        {mounted && (
-          <FlexCarousel
-            items={carouselItems}
-            preset="liquid"
-            intro="rise"
-            fit="landscape"
-            cardHeight={0.5}
-            gap={16}
-            radius={18}
-            squeeze={0.18}
-            loop={false}
-            focusOnClick
-            captions
-          />
-        )}
+        <FlexCarousel
+          items={carouselItems}
+          preset="liquid"
+          intro="none"
+          fit="landscape"
+          cardHeight={0.5}
+          gap={16}
+          radius={18}
+          squeeze={0.18}
+          loop={false}
+          focusOnClick
+          captions
+        />
       </div>
     </div>
   );

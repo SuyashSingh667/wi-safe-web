@@ -542,6 +542,7 @@ const FlexCarousel = ({
       introState.readyAt = performance.now();
       dirty = true;
       start();
+      start();
     };
 
     const metrics = s => {
