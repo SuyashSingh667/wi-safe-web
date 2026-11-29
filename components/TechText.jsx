@@ -904,6 +904,23 @@ const TechText = ({
       pointer.inside = true;
       wake();
     };
+    const onWindowMove = e => {
+      const rect = container.getBoundingClientRect();
+      const inside =
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
+      if (inside) {
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.inside = true;
+        wake();
+      } else if (pointer.inside && dragging < 0) {
+        pointer.inside = false;
+        wake();
+      }
+    };
     const onLeave = () => {
       if (dragging >= 0) return;
       pointer.inside = false;
@@ -955,6 +972,8 @@ const TechText = ({
     container.addEventListener('pointerup', onUp, { passive: true });
     container.addEventListener('pointercancel', onUp, { passive: true });
     container.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('pointermove', onWindowMove, { passive: true });
+    window.addEventListener('blur', onLeave, { passive: true });
     canvas.addEventListener('contextrestored', invalidateLayout);
 
     const resizeObserver = new ResizeObserver(resize);
@@ -991,6 +1010,8 @@ const TechText = ({
       container.removeEventListener('pointerup', onUp);
       container.removeEventListener('pointercancel', onUp);
       container.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointermove', onWindowMove);
+      window.removeEventListener('blur', onLeave);
       canvas.removeEventListener('contextrestored', invalidateLayout);
     };
   }, []);

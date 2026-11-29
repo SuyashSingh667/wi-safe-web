@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { useSeason } from "@/components/SeasonProvider";
+import { CloudShader } from "@/components/ui/cloud-shader";
 import {
   COMPARISON_ROWS,
   type ComparisonCategory,
@@ -38,6 +40,8 @@ function isCoreValue(val: string): boolean {
 
 export default function ComparisonMatrix() {
   const { lang } = useLanguage();
+  const { id } = useSeason();
+  const isGreen = id === "spring";
   const [category, setCategory] = useState<ComparisonCategory>("all");
   const [showAll, setShowAll] = useState(false);
 
@@ -73,7 +77,7 @@ export default function ComparisonMatrix() {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors duration-200 ${
                   active
                     ? "bg-ice-200 text-ink-0 border-ice-100"
-                    : "bg-ink-1 text-ice-200 border-ink-3 hover:border-ice-500/60 hover:text-ice-50"
+                    : "bg-transparent text-ice-200 border-ice-400/25 hover:border-ice-400/60 hover:text-ice-50"
                 }`}
               >
                 {label}
@@ -94,74 +98,87 @@ export default function ComparisonMatrix() {
         )}
       </div>
 
-      {/* Lightweight table (no nested backdrop-blur on sticky cells for smooth scrolling) */}
-      <div className="rounded-2xl bg-ink-1/95 border border-ink-3 overflow-hidden shadow-[0_12px_40px_-20px_rgba(0,0,0,0.65)]">
-        <div className="overflow-x-auto">
+      {/* Elevated 3D glass + CloudShader card matching the Contact Me page */}
+      <CloudShader
+        speed={1.05}
+        count={6}
+        skyTopColor={isGreen ? "#102e1d" : "#12315f"}
+        skyBottomColor={isGreen ? "#26613e" : "#2e68a6"}
+        cloudColor={isGreen ? "#cbeed5" : "#d8ebff"}
+        className="rounded-3xl border border-white/30 bg-[#0a1d3a] ring-1 ring-inset ring-white/20 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.88),0_0_40px_-10px_rgba(166,197,228,0.18),inset_0_1px_0_rgba(255,255,255,0.35)]"
+      >
+        <div
+          className={`w-full overflow-x-auto backdrop-blur-[2px] [text-shadow:0_1px_10px_rgba(3,8,18,0.85)] ${
+            isGreen
+              ? "bg-gradient-to-br from-white/[0.10] via-[#05140b]/45 to-[#040d07]/65"
+              : "bg-gradient-to-br from-white/[0.10] via-[#050f20]/45 to-[#040a16]/65"
+          }`}
+        >
           <table className="w-full min-w-[700px] text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-ink-3 bg-ink-2">
+              <tr className="border-b border-ice-200/20">
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 bg-ink-2 py-3 px-4 font-semibold text-ice-100"
+                  className="sticky left-0 z-10 py-3.5 px-4 font-semibold text-ice-50"
                 >
                   Capability
                 </th>
                 <th
                   scope="col"
-                  className="py-3 px-4 font-semibold text-ice-50 bg-ice-700/30 border-x border-ice-500/25"
+                  className="py-3.5 px-4 font-semibold text-ice-50 bg-ice-300/10 border-x border-ice-200/20"
                 >
                   WI-Safe
                 </th>
-                <th scope="col" className="py-3 px-4 font-medium text-ice-300">
+                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
                   Fing
                 </th>
-                <th scope="col" className="py-3 px-4 font-medium text-ice-300">
+                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
                   NetSpot
                 </th>
-                <th scope="col" className="py-3 px-4 font-medium text-ice-300">
+                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
                   Cloudflare WARP
                 </th>
-                <th scope="col" className="py-3 px-4 font-medium text-ice-300">
+                <th scope="col" className="py-3.5 px-4 font-medium text-ice-200">
                   Google VPN
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-3/70">
+            <tbody className="divide-y divide-ice-200/15">
               {rows.map((row, idx) => {
                 const wiVal = pick(row.wiSafe, lang);
                 const highlight = isCoreValue(wiVal);
                 return (
                   <tr
                     key={`${row.category}-${idx}`}
-                    className="hover:bg-ink-2/50 transition-colors"
+                    className="hover:bg-white/5 transition-colors"
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 bg-ink-1 py-2.5 px-4 font-medium text-ice-100 border-r border-ink-3/50"
+                      className="sticky left-0 z-10 py-2.5 px-4 font-medium text-ice-50 border-r border-ice-200/15"
                     >
                       {pick(row.capability, lang)}
                     </th>
-                    <td className="py-2.5 px-4 bg-ice-700/15 border-x border-ice-500/20">
+                    <td className="py-2.5 px-4 bg-ice-300/10 border-x border-ice-200/15">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                           highlight
-                            ? "bg-ice-300/20 text-ice-50 border border-ice-400/40"
-                            : "text-ice-100"
+                            ? "bg-ice-200/20 text-ice-50 border border-ice-200/40"
+                            : "text-ice-50"
                         }`}
                       >
                         {wiVal}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 text-ice-300">
+                    <td className="py-2.5 px-4 text-ice-100">
                       {pick(row.fing, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-300">
+                    <td className="py-2.5 px-4 text-ice-100">
                       {pick(row.netSpot, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-300">
+                    <td className="py-2.5 px-4 text-ice-100">
                       {pick(row.warp, lang)}
                     </td>
-                    <td className="py-2.5 px-4 text-ice-300">
+                    <td className="py-2.5 px-4 text-ice-100">
                       {pick(row.googleVpn, lang)}
                     </td>
                   </tr>
@@ -170,7 +187,7 @@ export default function ComparisonMatrix() {
             </tbody>
           </table>
         </div>
-      </div>
+      </CloudShader>
     </div>
   );
 }

@@ -5,7 +5,6 @@ import {
   Environment,
   Lightformer,
   Text,
-  Text3D,
 } from "@react-three/drei";
 import {
   Suspense,
@@ -775,31 +774,24 @@ function Keyboard({ mobile }: { mobile: boolean }) {
             //rotation={[-0.8, Math.PI * -0.1  , Math.PI * 4.33]}
             rotation={[-1,0.2,1.03]}
           >
-            {/* No <Center>: Text3D renders with its first letter anchored
-                at the group's origin (X=0) and baseline at Y=0. So the first
-                letter stays fixed regardless of how long the title is. */}
-            <Text3D
+            {/* Anchor left/bottom at origin (X=0, Y=0) so the first letter
+                stays fixed regardless of how long the title is. */}
+            <Text
               key={hoveredIcon.slug}
-              font="/fonts/space_grotesk_bold.typeface.json"
-              size={0.25}
-              height={0.1}
-              curveSegments={12}
-              bevelEnabled={false}
+              font="/fonts/ElsieSwashCaps-Black.ttf"
+              fontSize={0.28}
+              letterSpacing={0.01}
+              color="#ffffff"
+              anchorX="left"
+              anchorY="bottom"
             >
               {hoveredIcon.title}
-              {/* Naresh-style: pure white, no emissive. All the shading
-                  comes from the directional light hitting the faces — the
-                  top face catches it, side walls fall into shadow, giving
-                  real 3D depth instead of a flat uniform glow. */}
-              <meshStandardMaterial
-                color="#ffffff"
-                roughness={0.55}
-                metalness={0}
-              />
-            </Text3D>
+            </Text>
             <Text
               position={[0, -0.05, 0]}
-              fontSize={0.12}
+              font="/fonts/ElsieSwashCaps-Regular.ttf"
+              fontSize={0.115}
+              letterSpacing={0.02}
               color="#a6c5e4"
               anchorX="left"
               anchorY="top"

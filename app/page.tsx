@@ -40,6 +40,7 @@ export default function Home() {
   );
 
   const scrollToSection = (section: string) => {
+    window.dispatchEvent(new Event("wisafe:scroll-bypass"));
     document
       .querySelector<HTMLElement>(`[data-kb-section="${section}"]`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -59,15 +60,9 @@ export default function Home() {
         {/* Header */}
         <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between pointer-events-none">
           <div className="flex items-center gap-3 pointer-events-auto">
-            <span
-              data-cursor="hover"
-              className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap"
-            >
-              WI-Safe
-            </span>
+            <SeasonPicker />
           </div>
           <div className="flex items-center gap-2 pointer-events-auto">
-            <SeasonPicker />
             <span className="hidden md:inline-flex">
               <HeaderNavButtons onScrollToSection={scrollToSection} />
             </span>
@@ -295,8 +290,8 @@ export default function Home() {
               <div
                 className={
                   p.align === "left"
-                    ? "max-w-xl relative"
-                    : "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
+                    ? "max-w-2xl relative"
+                    : "max-w-2xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
                 }
               >
                 <Reveal>

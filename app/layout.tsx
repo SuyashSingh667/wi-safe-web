@@ -3,7 +3,6 @@ import { Elsie_Swash_Caps } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
-import ScrollProgress from "@/components/ScrollProgress";
 import MagneticTargets from "@/components/MagneticTargets";
 import SeasonProvider, {
   SEASON_BOOT_SCRIPT,
@@ -69,7 +68,6 @@ export default function RootLayout({
         <LanguageProvider>
           <SeasonProvider>
             <FrozenBackground />
-            <ScrollProgress />
             {children}
             <CustomCursor />
             <MagneticTargets />
