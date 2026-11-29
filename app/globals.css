@@ -137,6 +137,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-elsie-swash), Georgia, serif;
   overflow-x: clip;
+  touch-action: pan-x pan-y;
   transition: background 600ms ease, color 600ms ease;
 }
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
 import MagneticTargets from "@/components/MagneticTargets";
+import ZoomLock from "@/components/ZoomLock";
 import SeasonProvider, {
   SEASON_BOOT_SCRIPT,
 } from "@/components/SeasonProvider";
@@ -38,6 +39,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  minimumScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   themeColor: "#060e1c",
   colorScheme: "dark",
 };
@@ -71,6 +77,7 @@ export default function RootLayout({
             {children}
             <CustomCursor />
             <MagneticTargets />
+            <ZoomLock />
           </SeasonProvider>
         </LanguageProvider>
       </body>
